@@ -21,7 +21,7 @@ def main():
     # The service bounds this review to the most recent 500 records.
     import urllib.request
     request = urllib.request.Request(config["url"] + "/api/admin?records=1",
-        headers={"Authorization": "Bearer " + config["admin_token"]})
+        headers={"Authorization": "Bearer " + config["admin_token"], "User-Agent": "FightRadarFeedback/1.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         records = json.load(response)["records"]
     if args.command == "list":

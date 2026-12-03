@@ -31,7 +31,8 @@ def api(action=None, **values):
         raise RuntimeError("Feedback service connection is not configured")
     data = json.dumps({"action": action, **values}).encode() if action else None
     request = urllib.request.Request(base + "/api/admin", data=data,
-        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
+                 "User-Agent": "FightRadarFeedback/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
 
