@@ -51,6 +51,7 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PRIVATE_SUBSCRIBERS_JSON: ${{ secrets.PRIVATE_SUBSCRIBERS_JSON }}
           # Moving off Gmail is a secrets change, not a code change. Add these
           # four and the email sends from a real topsecretimports.com.au
           # address instead of a personal gmail one. Leave them unset and

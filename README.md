@@ -1,7 +1,8 @@
 # BAWA Fight Radar — weekly fight email
 
-Emails Jack, Garry and Jagpreet every **Friday 10am Sydney** with the week's
-UFC and boxing, times converted to Sydney.
+Emails the opted-in mailing list every **Friday, targeting 9:00–10:30am Sydney**
+with the week's UFC and boxing, times converted to Sydney. GitHub can start the
+job late, so this is a target window, not a guaranteed delivery time.
 
 ## Setup (one time, ~5 minutes)
 
@@ -23,8 +24,11 @@ the usual culprit is the app password (check the spaces are stripped).
 - `send_fights.py` pulls UFC/MMA events from ESPN's public feed (no key needed),
   reads boxing from `boxing.json`, converts everything to Sydney time, and emails
   via Gmail SMTP (port 465 SSL).
-- Scheduled twice (10am + 11am Sydney) because GitHub sometimes skips scheduled
-  runs; a `.last_sent` marker stops a double-send.
+- Six hourly attempts are scheduled from 19:00 Thursday to 00:00 Friday UTC
+  (6–11am Sydney in daylight saving; 5–10am in standard time). The sender waits
+  until 9am Sydney, then sends at the first available attempt. Delayed attempts
+  still send after the target window; a Sydney-dated `.last_sent` marker stops
+  later attempts from sending another copy.
 - It **refuses to send an empty email** — no fixtures, no email, run marked failed.
 - AU broadcast info only appears when it's reliable (UFC PPV → Main Event $59.95,
   UFC Fight Night → Paramount+, or whatever is set in `boxing.json`). Blank means
@@ -162,22 +166,32 @@ to initials), `aussies.json` (surnames that earn a flag and an Aussie/NZ badge).
 
 ## The mailing list
 
-Recipients are the `MAIL_TO` secret (the original three) **plus** anyone marked
-`active` in `subscribers.json`. Everyone is BCC'd, so no recipient ever sees
-another's address.
+Recipients are the `MAIL_TO` secret (the original core list) **plus** anyone
+marked `active` in the legacy `subscribers.json` or the repository Actions secret
+`PRIVATE_SUBSCRIBERS_JSON`. Addresses are deduplicated and everyone is BCC'd.
 
 **Adding a friend.** They ask via the "Add Me To The List" button on the page,
-which opens an email to Jack. Add an entry to `subscribers.json` recording who
-asked and how:
+which opens an email to Jack. Record their consent and add new entries to
+`PRIVATE_SUBSCRIBERS_JSON`, never to the public file. The secret contains an
+object with a `subscribers` list, using the same entry format:
 
 ```json
 { "email": "mate@example.com", "name": "Mate", "active": true,
   "consent": { "source": "asked by email 14 Aug", "date": "2026-08-14" } }
 ```
 
+Keep the complete private list in a restricted local file outside the repository
+(`~/.codex/private-data/bawa-fight-radar/subscribers.json` on the office Mac).
+GitHub secrets cannot be read back: edit that file and upload its entire content
+with `gh secret set PRIVATE_SUBSCRIBERS_JSON --repo jagdipsandher-sys/bawa-fight-radar < path/to/private/subscribers.json`.
+Preserve existing entries when updating it. The workflow passes the secret only
+to the sender; test and one-recipient sends still exclude both subscriber lists.
+
 **Removing.** Set `"active": false` — don't delete the entry, so an unsubscribe
-can't be undone by a later edit. `verify_page.py` rejects an active subscriber
-with no recorded consent, a malformed address, or a duplicate.
+can't be undone by a later edit. Edit the source containing that entry, then
+re-upload the secret when changing a private subscriber. `verify_page.py` checks
+legacy entries; the sender validates private addresses, active flags and dated
+consent before sending. It never logs the private addresses.
 
 **Why the referral button doesn't sign anyone up.** Australia's Spam Act needs
 consent from the person themselves; a mate can't consent on their behalf. So

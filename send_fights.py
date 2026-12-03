@@ -11,6 +11,7 @@ email. Writes .last_sent marker so the backup cron doesn't double-send.
 """
 import json
 import os
+import re
 import ssl
 import smtplib
 import sys
@@ -244,14 +245,35 @@ def build_html(events, owner=""):
 def subscribers():
     """Opted-in friends, on top of the core MAIL_TO list.
 
-    Only entries marked active are mailed. Consent is recorded per person in
-    subscribers.json — see the note at the top of that file.
+    New opt-ins and their consent records live in PRIVATE_SUBSCRIBERS_JSON,
+    a repository secret, rather than the public repository.
     """
     try:
         with open("subscribers.json") as f:
             data = json.load(f)
     except (FileNotFoundError, ValueError):
-        return []
+        data = {"subscribers": []}
+    private_raw = os.environ.get("PRIVATE_SUBSCRIBERS_JSON", "").strip()
+    if private_raw:
+        try:
+            private = json.loads(private_raw)
+        except ValueError:
+            raise ValueError("PRIVATE_SUBSCRIBERS_JSON is not valid JSON") from None
+        if not isinstance(private, dict) or not isinstance(private.get("subscribers"), list):
+            raise ValueError("PRIVATE_SUBSCRIBERS_JSON must contain a subscribers list")
+        for entry in private["subscribers"]:
+            if not isinstance(entry, dict):
+                raise ValueError("Private subscriber must be an object")
+            email = entry.get("email")
+            consent = entry.get("consent") or {}
+            if (not isinstance(email, str)
+                    or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)
+                    or not isinstance(entry.get("active"), bool)):
+                raise ValueError("Private subscriber has an invalid address or active flag")
+            if entry["active"] and (not isinstance(consent, dict)
+                    or not consent.get("source") or not consent.get("date")):
+                raise ValueError("Active private subscriber needs dated consent")
+        data.setdefault("subscribers", []).extend(private["subscribers"])
     out = []
     for s in data.get("subscribers", []):
         email = (s.get("email") or "").strip()
