@@ -43,6 +43,18 @@ jobs:
   send:
     runs-on: ubuntu-latest
     steps:
+      - name: Mask manual recipient addresses
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open(os.environ["GITHUB_EVENT_PATH"]) as source:
+              inputs = json.load(source).get("inputs") or {}
+          for key in ("test_to", "send_only"):
+              for address in (inputs.get(key) or "").replace(";", ",").split(","):
+                  address = address.strip()
+                  if address:
+                      print(f"::add-mask::{address}")
+          PY
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
