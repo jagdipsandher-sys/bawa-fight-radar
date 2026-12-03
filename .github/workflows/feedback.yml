@@ -1,36 +1,43 @@
 name: Collect Feedback
 
-# Reads the [BAWA FEEDBACK] emails the buttons on the page send, writes them up
-# in feedback/log.md and emails Jack a digest. Silent when nobody wrote in.
+# Friday in both Sydney time zones. The later attempt retries a failure;
+# the private register and Gmail Sent Mail prevent repeat summaries.
 on:
   schedule:
-    - cron: "0 21 * * 0"    # 7am Sydney Monday
-  workflow_dispatch: {}
+    - cron: "17 22 * * 4"
+    - cron: "47 1 * * 5"
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Verify connections without sending or changing feedback records"
+        type: boolean
+        default: true
+concurrency:
+  group: fight-radar-feedback
+  cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Read the inbox and write it up
+      - name: Verify feedback delivery rules
+        run: python -m unittest test_feedback
+      - name: Record feedback and send Friday summary when needed
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAINTENANCE_TO || secrets.GMAIL_USER }}
-        run: python collect_feedback.py
-      - name: Commit the log
+          FEEDBACK_SERVICE_URL: ${{ vars.FEEDBACK_SERVICE_URL }}
+          FEEDBACK_ADMIN_TOKEN: ${{ secrets.FEEDBACK_ADMIN_TOKEN }}
+          CHECK_ONLY: ${{ github.event.inputs.check_only || 'false' }}
         run: |
-          if [ -n "$(git status --porcelain feedback/log.md)" ]; then
-            git config user.name "fight-radar-bot"
-            git config user.email "actions@github.com"
-            git add feedback/log.md
-            git commit -m "Feedback round-up [skip ci]"
-            git pull --rebase --autostash origin main
-            git push
+          if [ "$CHECK_ONLY" = "true" ]; then
+            python collect_feedback.py --check
           else
-            echo "nothing new"
+            python collect_feedback.py
           fi

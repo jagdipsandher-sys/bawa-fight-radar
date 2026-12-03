@@ -282,7 +282,7 @@ def subscribers():
     return out
 
 
-def send(subject, html, include_subscribers=True):
+def send(subject, html, include_subscribers=True, message_id=None):
     # SMTP_USER / SMTP_PASSWORD win if set, so moving provider does not mean
     # keeping a secret called GMAIL_ anything. The old names still work.
     user = (os.environ.get("SMTP_USER", "").strip()
@@ -322,6 +322,8 @@ def send(subject, html, include_subscribers=True):
 
     msg = EmailMessage()
     msg["Subject"] = subject
+    if message_id:
+        msg["Message-ID"] = message_id
     msg["From"] = formataddr((from_name, from_addr))
     msg["Reply-To"] = reply_to
     # one-click unsubscribe for mail clients that offer it, which also keeps

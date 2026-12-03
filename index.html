@@ -2781,7 +2781,7 @@ function imgFail(img, initials){
 
 <div class="join">
   <h3>Get It Every Friday</h3>
-  <p>One email, Friday 10am Sydney: the next fight in full, everything else on the
+  <p>One email each Friday: the next fight in full, everything else on the
      radar, and a link back to this page. Nothing else, ever &mdash; it's a list for
      mates, not a business.</p>
   <div class="row">
@@ -2796,19 +2796,23 @@ function imgFail(img, initials){
   </div>
 </div>
 
-<div class="join fb">
+<div class="join fb" id="feedback">
   <h3>Tell Us What's Missing</h3>
   <p>This started as a fight email and now has monster trucks and the Panthers on it,
      because people asked. If there's a sport, a team or a venue you keep missing,
      say so &mdash; new tabs get added off the back of these.</p>
   <div class="row">
-    <a class="btn red" href="mailto:jagdipsandher@gmail.com?subject=%5BBAWA%20FEEDBACK%5D%20Request%3A%20&amp;body=What%20I'd%20like%20added%20or%20changed%3A%0A%0A%0AWhy%20it'd%20be%20useful%3A%0A%0A%0AWhich%20tab%3A%20%0A">Request A Change</a>
-    <a class="btn ghost" href="mailto:jagdipsandher@gmail.com?subject=%5BBAWA%20FEEDBACK%5D%20Problem%3A%20&amp;body=What%20looks%20wrong%3A%0A%0A%0AWhich%20tab%20and%20which%20event%3A%0A%0A%0AWhat%20I%20expected%20instead%3A%0A%0A">Something's Wrong</a>
-    <a class="btn ghost" href="mailto:jagdipsandher@gmail.com?subject=%5BBAWA%20FEEDBACK%5D%20General%3A%20&amp;body=">Just A Thought</a>
+    <a class="btn red" href="https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site/?category=Suggested%20change" target="_blank" rel="noopener" onclick="return openFeedbackForm(event, 'Suggested change')">Request A Change</a>
+    <a class="btn ghost" href="https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site/?category=Problem" target="_blank" rel="noopener" onclick="return openFeedbackForm(event, 'Problem')">Something's Wrong</a>
+    <a class="btn ghost" href="https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site/?category=General%20feedback" target="_blank" rel="noopener" onclick="return openFeedbackForm(event, 'General feedback')">Just A Thought</a>
   </div>
   <div class="fine">
-    Goes straight to Jack's inbox. Every message gets read and collated weekly &mdash;
-    wrong dates and broken links get fixed first, new tabs come after.
+    Feedback is saved privately for Jack to review. New suggestions are included
+    in his Friday summary, and changes are made after he approves them.
+  </div>
+  <div id="feedbackFormPanel" hidden style="margin-top:24px">
+    <iframe id="feedbackFormFrame" title="Report a problem or suggest a change to Fight Radar" style="display:block;width:100%;height:980px;border:1px solid #ddd;background:#fff" loading="lazy"></iframe>
+    <p style="font-size:14px;margin-top:12px"><a href="https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site/" target="_blank" rel="noopener">Open the feedback form in a separate tab</a></p>
   </div>
 </div>
 
@@ -5941,6 +5945,17 @@ function routeHash(){
 }
 routeHash();
 addEventListener('hashchange', routeHash);
+function openFeedbackForm(event, category){
+  event.preventDefault();
+  const panel = document.getElementById('feedbackFormPanel');
+  const frame = document.getElementById('feedbackFormFrame');
+  panel.hidden = false;
+  const origin = 'https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site';
+  if(!frame.getAttribute('src')) frame.src = origin + '/?category=' + encodeURIComponent(category);
+  else frame.contentWindow.postMessage({category}, origin);
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+  return false;
+}
 </script>
 </body>
 </html>

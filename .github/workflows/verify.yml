@@ -11,6 +11,8 @@ on:
       - "test_*.py"
       - "verify_page.py"
       - "send_fights.py"
+      - "collect_feedback.py"
+      - ".github/workflows/feedback.yml"
       - ".github/workflows/fights.yml"
   workflow_dispatch: {}
 permissions:
@@ -29,6 +31,8 @@ jobs:
         run: |
           python -m unittest test_subscribers
           python -c 'import send_fights; print(f"Validated {len(send_fights.subscribers())} active subscribers")'
+      - name: Check private feedback delivery rules
+        run: python -m unittest test_feedback
       - name: Check the page is not broken
         run: |
           python -m unittest discover -p 'test_*.py'

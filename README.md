@@ -205,32 +205,39 @@ friends is nowhere near it.
 
 ## Feedback
 
-Three buttons at the bottom of every tab open a pre-filled email tagged
-`[BAWA FEEDBACK]`. `collect_feedback.py` reads that mailbox over IMAP every
-Monday 7am (`.github/workflows/feedback.yml`), appends anything new to
-`feedback/log.md`, and emails a digest. It says nothing when nobody wrote in.
+The three feedback buttons open an embedded form hosted at
+https://bawa-fight-radar-feedback.jagdipsandher.chatgpt.site/.
+Visitors can report a problem, request a change or leave general feedback
+without an email app or an account. A successful submission returns a reference
+and is saved immediately in the private project register (Sites D1).
 
-The address printed on the buttons comes from a `FEEDBACK_TO` secret, falling
-back to `GMAIL_USER` when it isn't set. Two secrets, two jobs:
+Every new record starts as `awaiting_jack`. Nothing applies suggestions to the
+website automatically. Jack can approve, decline or defer specific references;
+record his decision with `feedback_admin.py` and implement only approved work.
 
-| Secret | What it is | Where it shows |
-| --- | --- | --- |
-| `GMAIL_USER` | the account SMTP and IMAP log into | the From: on the Friday email |
-| `FEEDBACK_TO` | the address printed on the public page | the feedback buttons |
+`collect_feedback.py` runs on Fridays through `.github/workflows/feedback.yml`.
+It imports older `[BAWA FEEDBACK]` emails from Gmail All Mail without marking
+messages read, then sends new suggestions only to `jack@topsecretimports.com.au`.
+No new feedback means no email. A completed Friday summary is not repeated;
+subsequent feedback waits for next Friday. Existing subscribers are never merged
+into this recipient list.
 
-`FEEDBACK_TO` can be a plus-alias of the same account (`you+bawa@gmail.com`) —
-mail still arrives in the same inbox, so `collect_feedback.py` still finds it,
-and you can filter or bin the alias later if it ever attracts spam. Gmail will
-not accept an alias as a *login*, so `GMAIL_USER` has to stay a real account.
+The primary attempt is Thursday 22:17 UTC (Friday 9:17am AEDT / 8:17am AEST),
+with a Friday 01:47 UTC retry. GitHub can delay attempts. The sender checks the
+Sydney weekday and never sends a feedback summary outside Friday. Persistent
+batches and Gmail Sent Mail checks recover failed attempts without deliberately
+resending a summary accepted by Gmail.
 
-To keep your name off the page entirely, make a separate free Gmail, set it to
-forward to your main inbox, and put it in both secrets with its own app
-password.
+Configuration: `FEEDBACK_SERVICE_URL` is a GitHub Actions variable;
+`FEEDBACK_ADMIN_TOKEN`, `GMAIL_USER` and `GMAIL_APP_PASSWORD` are secrets.
+The manual workflow defaults to a connection-only check that sends nothing.
 
-`feedback/log.md` records the request and a **first name only** — the repo is
-public, so no addresses, surnames or personal details go in it. Read the
-"asked for repeatedly" counts before deciding what to build; one person wanting
-cricket is a note, four people wanting it is the next tab.
+Private service source is in the ignored `.feedback-service/` checkout and its
+Sites source repository, project `appgprj_6b10da7561cc8191b9b1b96d352a6b1a`.
+The office Mac's private connection file is
+`~/.codex/private-data/bawa-fight-radar/feedback-service.json` (permissions 600).
+Do not put it, exported records, email bodies or visitor details in this public
+repository. `feedback/log.md` is now a pointer only, not the feedback ledger.
 
 ## Updating boxing
 
