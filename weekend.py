@@ -57,7 +57,11 @@ def panes(page):
 def rows_between(body, start, finish):
     """Event rows whose finish time falls in the window, in order."""
     out = []
-    for ends, inner in re.findall(r"<tr[^>]*data-ends=\"([^\"]+)\"[^>]*>(.*?)</tr>", body, re.S):
+    for attrs, inner in re.findall(r"<tr(\s[^>]*)>(.*?)</tr>", body, re.S):
+        meta = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
+        ends = meta.get("data-ends")
+        if not ends:
+            continue
         try:
             when = datetime.fromisoformat(ends)
         except ValueError:
@@ -77,7 +81,9 @@ def rows_between(body, start, finish):
             "name": _txt(ev.group(1)) if ev else "",
             "day": day_txt,
             "sub": _txt(sub.group(1)) if sub else "",
-            "aus": "badge aus" in inner,
+            "venue_country": meta.get("data-venue-country", ""),
+            "venue": html_mod.unescape(meta.get("data-venue", "")),
+            "anz_fighters": "badge aus" in inner,
         })
     out.sort(key=lambda r: r["when"])
     return out
@@ -89,7 +95,8 @@ def lineup(now=None, days=3, page_path=PAGE):
     # from this morning (so a Friday night event still counts) to end of Sunday
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     finish = (start + timedelta(days=days)).replace(hour=23, minute=59)
-    page = open(page_path).read()
+    with open(page_path, encoding="utf-8") as f:
+        page = f.read()
     p = panes(page)
 
     found = []
@@ -104,7 +111,8 @@ def lineup(now=None, days=3, page_path=PAGE):
 
 def watchlist(page_path=PAGE, limit=3):
     """A couple of series off the Series tab, for the 'have you watched this' line."""
-    page = open(page_path).read()
+    with open(page_path, encoding="utf-8") as f:
+        page = f.read()
     p = panes(page)
     body = p.get("series", "")
     names = [_txt(n) for n in re.findall(r'class="ev">(.*?)</span>', body, re.S)]
@@ -113,7 +121,8 @@ def watchlist(page_path=PAGE, limit=3):
 
 def sydney_bits(page_path=PAGE, limit=3):
     """What is on around Sydney, for the non fight crowd on the list."""
-    page = open(page_path).read()
+    with open(page_path, encoding="utf-8") as f:
+        page = f.read()
     p = panes(page)
     body = p.get("sydney", "")
     names = [_txt(n) for n in re.findall(r'class="ev">(.*?)</span>', body, re.S)]
@@ -126,7 +135,7 @@ if __name__ == "__main__":
     for block in lineup(now):
         print(f"{block['label']}:")
         for e in block["events"]:
-            star = "  (IN AUSTRALIA)" if e["aus"] else ""
+            star = "  (IN AUSTRALIA)" if e["venue_country"] == "AU" else ""
             print(f"   {e['day']:<22} {e['name']}{star}")
             if e["sub"]:
                 print(f"      {e['sub'][:80]}")

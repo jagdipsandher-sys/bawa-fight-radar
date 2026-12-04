@@ -1,27 +1,16 @@
 name: BAWA Fight Radar
 on:
   schedule:
-    # Target: in the boys' inboxes between 9:00 and 10:30am Sydney.
-    #
-    # Two things make that harder than one cron line. GitHub runs free
-    # scheduled jobs LATE, by anything from 28 minutes to 3 hours, and it
-    # appears to deprioritise frequent schedules: a "*/10" line through Sep
-    # 2026 produced exactly ONE run a week, consistently ~2.5h late, where
-    # two spaced hourly lines before it had both run within the hour.
-    #
-    # So: spaced hourly attempts starting well before the window, and
-    # send_fights.py decides when it is actually allowed to send. An attempt
-    # landing before 9am exits quietly and the next one takes it. Whatever
-    # the delay happens to be that week, one attempt lands in the window.
-    # Hours are UTC, and cover the window in both AEST (+10) and AEDT (+11).
-    - cron: "0 19 * * 4"
-    - cron: "0 20 * * 4"
-    - cron: "0 21 * * 4"
-    - cron: "0 22 * * 4"
-    - cron: "0 23 * * 4"
-    - cron: "0 0 * * 5"
-  workflow_dispatch:      # run it by hand from the Actions tab
+    # Backup for Dot's 9am dispatch. Start prep off the hour, then wait until
+    # 9am Sydney. The workflow refuses a recurring send at or after 9:15.
+    - cron: "53 8 * * 5"
+      timezone: "Australia/Sydney"
+  workflow_dispatch:
     inputs:
+      weekly:
+        description: "Dispatch the regular Friday mailout (Sydney send window applies)"
+        type: boolean
+        default: false
       test_to:
         description: "TEST send to these addresses, comma separated. Subject gets a [TEST] prefix"
         required: false
@@ -42,6 +31,7 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 24
     steps:
       - name: Mask manual recipient addresses
         run: |
@@ -56,10 +46,19 @@ jobs:
                       print(f"::add-mask::{address}")
           PY
       - uses: actions/checkout@v4
+        with:
+          # A queued weekly run must see .last_sent from any earlier run.
+          ref: ${{ (github.event_name == 'schedule' || inputs.weekly) && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Preview checks (no email or credentials)
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.weekly && !inputs.test_to && !inputs.send_only }}
+        run: |
+          python -m unittest test_friday_mailout
+          python verify_page.py
       - name: Fetch fixtures and email
+        if: ${{ github.event_name == 'schedule' || inputs.weekly || inputs.test_to || inputs.send_only }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -101,6 +100,7 @@ jobs:
           REPLY_TO: ${{ secrets.REPLY_TO || 'jack@topsecretimports.com.au' }}
         run: python send_fights.py
       - name: Commit sent marker
+        if: ${{ (github.event_name == 'schedule' || inputs.weekly) && !inputs.test_to && !inputs.send_only }}
         run: |
           if ! git diff --quiet -- .last_sent 2>/dev/null || [ -n "$(git status --porcelain .last_sent)" ]; then
             git config user.name "fight-radar-bot"

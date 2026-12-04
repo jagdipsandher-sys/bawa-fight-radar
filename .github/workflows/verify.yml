@@ -11,6 +11,8 @@ on:
       - "test_*.py"
       - "verify_page.py"
       - "send_fights.py"
+      - "email_body.py"
+      - "weekend.py"
       - "collect_feedback.py"
       - ".github/workflows/feedback.yml"
       - ".github/workflows/fights.yml"

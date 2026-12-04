@@ -182,7 +182,7 @@ def hero(g):
         <div class="fight hd">{esc(title(g))}
           <small>{esc(note(g))}</small>
         </div>
-        <div class="when">{syd(g['when']):%a %-d %b} · <span class="t">Kick-off {kick(g)} AEST</span></div>
+        <div class="when">{syd(g['when']):%a %-d %b} · <span class="t">Kick-off {kick(g)} {syd(g['when']):%Z}</span></div>
         <div class="meta">{esc(g['venue'])}</div>
         <ul class="mc">
           <li>{'Home game at GIO Stadium, Canberra.' if home else 'Away from home — check the venue’s own ticketing before planning a trip.'}</li>
@@ -200,7 +200,7 @@ def card(g):
     start = g["when"]
     end = start + timedelta(hours=2)
     rnd = f"Round {g['round']}" if g["round"] and g["round"] <= LAST_REGULAR_ROUND else "Finals"
-    when = f"{syd(start):%a %-d %b} · Kick-off {kick(g)} AEST · {g['venue']}"
+    when = f"{syd(start):%a %-d %b} · Kick-off {kick(g)} {syd(start):%Z} · {g['venue']}"
     bouts = [
         [title(g), f"{rnd} · {'home' if g['home'] else 'away'} game", 1],
         ["Venue", g["venue"] or "TBC"],

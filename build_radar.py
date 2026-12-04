@@ -238,7 +238,7 @@ def row_html(ev):
     buy = (f'<a class="mini buy" href="{esc(url)}">{"Buy PPV" if ppv else "Watch"} · {esc(watch.split("(")[0].strip()[:22])}</a>'
            if url else '<span class="badge tbc">AU Broadcaster TBC</span>')
     venue = ev.get("venue") or ""
-    return f"""      <tr{' class="big"' if ppv else ''} data-sport="{'ufc' if tag == 'u' else 'box'}" data-ends="{ends_at(ev)}" data-card="{cid}">
+    return f"""      <tr{' class="big"' if ppv else ''} data-sport="{'ufc' if tag == 'u' else 'box'}" data-ends="{ends_at(ev)}" data-card="{cid}" data-venue-country="{esc(ev.get('venue_country') or '')}" data-venue="{esc(venue)}">
         <td class="d">{day_label(ev['when_utc'])}<small>from {time_label(ev['when_utc'])}{main_line(ev)}</small></td>
         <td><span class="sporttag {tag}">{tagtxt}</span></td>
         <td>{thumbs_html(ev)}<span class="ev">{esc(ev['name'])}</span> {badge}{aussie_badge(ev)}<br><span class="sub">{sub}</span></td>
@@ -265,7 +265,7 @@ def hero_html(ev, sport_label):
         <div class="fight hd">{esc(ev['name'])}
           <small>{head}</small>
         </div>
-        <div class="when">{day_label(ev['when_utc'])} · <span class="t">From {time_label(ev['when_utc'])} AEST</span>{main_line(ev)}</div>
+        <div class="when">{day_label(ev['when_utc'])} · <span class="t">From {time_label(ev['when_utc'])} {syd(ev['when_utc']):%Z}</span>{main_line(ev)}</div>
         <div class="meta">{esc(ev.get('venue') or '')}{' · ' if ev.get('venue') else ''}{esc(watch) or 'AU broadcaster not confirmed'}</div>
         {'<ul class="mc">' + bullets + '</ul>' if bullets else ''}
         <div class="btns">
@@ -290,7 +290,7 @@ def card_js(ev):
         for i, b in enumerate(ev["fights"])
     ) or '["Card to be announced",""]'
     loc = (ev.get("venue") or "") + (" · " if ev.get("venue") else "") + (ev.get("watch") or "watch at home")
-    when = (f"{day_label(start)} · from {time_label(start)} AEST{main_line(ev)}"
+    when = (f"{day_label(start)} · from {time_label(start)} {syd(start):%Z}{main_line(ev)}"
             + (f" · {ev['venue']}" if ev.get("venue") else ""))
     return f"""  {cid}: {{
     emoji:"🥊",

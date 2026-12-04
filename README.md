@@ -1,8 +1,9 @@
 # BAWA Fight Radar — weekly fight email
 
-Emails the opted-in mailing list every **Friday, targeting 9:00–10:30am Sydney**
-with the week's UFC and boxing, times converted to Sydney. GitHub can start the
-job late, so this is a target window, not a guaranteed delivery time.
+Emails the opted-in mailing list every **Friday at 9am Sydney**. Nothing is
+sent outside the 9:00–9:15am window by the recurring job. Dot checks at 9:15
+for a sent copy and flags a miss; provider acceptance does not prove every
+subscriber received it.
 
 ## Setup (one time, ~5 minutes)
 
@@ -15,20 +16,22 @@ job late, so this is a target window, not a guaranteed delivery time.
 
 ## Test it now
 
-Repo → **Actions** tab → "BAWA Fight Radar" → **Run workflow**.
-An email should arrive within a minute or two. If it fails, the log tells you why —
-the usual culprit is the app password (check the spaces are stripped).
+Repo → **Actions** → **BAWA Fight Radar** → **Run workflow**. Leave inputs
+blank for no-email checks. Use `test_to` only for an explicit test address.
+`weekly` is reserved for the regular Friday dispatch; do not combine it with
+recipient overrides.
 
 ## How it works
 
 - `send_fights.py` pulls UFC/MMA events from ESPN's public feed (no key needed),
   reads boxing from `boxing.json`, converts everything to Sydney time, and emails
-  via Gmail SMTP (port 465 SSL).
-- Six hourly attempts are scheduled from 19:00 Thursday to 00:00 Friday UTC
-  (6–11am Sydney in daylight saving; 5–10am in standard time). The sender waits
-  until 9am Sydney, then sends at the first available attempt. Delayed attempts
-  still send after the target window; a Sydney-dated `.last_sent` marker stops
-  later attempts from sending another copy.
+  via Gmail SMTP (port 465 SSL). Venue country comes only from explicit event
+  venue metadata, independently of any fighter affiliation badge.
+- The primary dispatch is from Dot at 9am Sydney; GitHub has an 8:53am backup
+  schedule that can prepare ahead and waits to send until 9am. Both paths use
+  the same concurrency group and read the latest Sydney-dated `.last_sent`
+  marker. The 9:15 Dot check looks for the unique weekly Gmail Message-ID.
+  A miss is reported instead of automatically sending late.
 - It **refuses to send an empty email** — no fixtures, no email, run marked failed.
 - AU broadcast info only appears when it's reliable (UFC PPV → Main Event $59.95,
   UFC Fight Night → Paramount+, or whatever is set in `boxing.json`). Blank means

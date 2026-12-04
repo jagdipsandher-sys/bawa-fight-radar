@@ -15,35 +15,58 @@ import re
 import ssl
 import smtplib
 import sys
+import time as clock
 import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SYD = ZoneInfo("Australia/Sydney")
 DAYS_AHEAD = 9  # cover this weekend + the week ahead
 MARKER = ".last_sent"
 
-# Jack wants this landing between 9:00 and 10:30am Sydney.
-# GitHub runs free scheduled jobs late and by an amount that varies week to
-# week (28 minutes to 3 hours observed), so the schedule fires several times
-# from well before the window and THIS guard decides when it is allowed to
-# go. An attempt that lands too early exits quietly and the next one takes it.
+# Only the Sydney Friday window may send the recurring mail. An out-of-window
+# or stale runner must not surprise the list later in the day.
 SEND_FROM = (9, 0)
-SEND_BY = (10, 30)
-# ...but never skip a week over it. If every attempt lands late, send anyway.
-SEND_LATEST = (13, 0)
+SEND_BY = (9, 15)
+PREP_FROM = (8, 45)
 
 
 def send_window(now_syd):
-    """'send', 'early' or 'late' for a given Sydney time."""
+    now_syd = now_syd.astimezone(SYD)
     hm = (now_syd.hour, now_syd.minute)
+    if now_syd.weekday() != 4:
+        return "closed"
     if hm < SEND_FROM:
-        return "early"
-    if hm <= SEND_BY:
-        return "send"
-    return "send" if hm <= SEND_LATEST else "late"
+        return "prepare" if hm >= PREP_FROM else "closed"
+    return "send" if hm < SEND_BY else "closed"
+
+
+def weekly_message_id(day):
+    return f"<bawa-fight-radar.{day}@jagdipsandher-sys.github.io>"
+
+
+def event_venue(ev):
+    """Venue metadata from the event or its competitions, never the fighters."""
+    candidates = [ev.get("venue"), *(c.get("venue") for c in ev.get("competitions", []))]
+    records = {}
+    for venue in candidates:
+        if not isinstance(venue, dict):
+            continue
+        address = venue.get("address") or {}
+        country = (address.get("country") or "").strip()
+        if not country:
+            continue
+        city = (address.get("city") or "").strip()
+        key = {"australia": "AU", "au": "AU", "aus": "AU"}.get(
+            country.casefold(), country.casefold())
+        records.setdefault(key, ", ".join(x for x in (city, country) if x))
+    if len(records) != 1:
+        return "", ""
+    country, venue = next(iter(records.items()))
+    return venue, country
 
 # Reliable rule-based AU watch info ONLY — anything else stays blank (never guess).
 def au_watch(event_name: str) -> str:
@@ -111,6 +134,7 @@ def fetch_ufc(start: datetime, end: datetime, limit: int = 6):
                     main_utc = datetime.fromisoformat(comp["date"].replace("Z", "+00:00"))
                 except ValueError:
                     main_utc = None
+        venue, country = event_venue(ev)
         events.append({
             "sport": "UFC / MMA",
             "name": ev.get("name", "UFC event"),
@@ -118,7 +142,8 @@ def fetch_ufc(start: datetime, end: datetime, limit: int = 6):
             "main_utc": main_utc,
             "fights": fights,
             "ids": ids,
-            "venue": "",
+            "venue": venue,
+            "venue_country": country,
             "watch": au_watch(ev.get("name", "")),
         })
     return events
@@ -349,11 +374,11 @@ def send(subject, html, include_subscribers=True, message_id=None):
     port = int(os.environ.get("SMTP_PORT", "").strip() or 465)
     ctx = ssl.create_default_context()
     if port == 465:
-        with smtplib.SMTP_SSL(host, port, context=ctx) as s:
+        with smtplib.SMTP_SSL(host, port, context=ctx, timeout=15) as s:
             s.login(user, pw)
             s.send_message(msg)
     else:
-        with smtplib.SMTP(host, port) as s:
+        with smtplib.SMTP(host, port, timeout=15) as s:
             s.ehlo()
             s.starttls(context=ctx)
             s.ehlo()
@@ -379,28 +404,14 @@ def main():
     one_off = test or solo
 
     now_syd = datetime.now(SYD)
-    # The marker is SYDNEY's date, not UTC's. This matters: the send window is
-    # 9:00 to 10:30am Sydney, which in UTC is 22:00-23:30 Thursday in AEDT but
-    # straddles midnight UTC in AEST, and the "0 0 * * 5" backup cron is
-    # 11:00am Friday Sydney. With a UTC-dated marker, a send at 23:35 UTC
-    # Thursday stamped 10-08 while the backup cron an hour later saw UTC
-    # 10-09, missed the match, and would have mailed the whole list a second
-    # time. One Sydney-dated marker per Sydney Friday is the thing we actually
-    # mean by "already sent today".
     today = now_syd.date().isoformat()
-    # dedupe: the backup cron must not double-send
-    if not one_off and os.path.exists(MARKER) and open(MARKER).read().strip() == today:
-        print("already sent today — skipping")
-        return
     if not one_off:
-        state = send_window(now_syd)
-        if state == "early":
-            print(f"{now_syd:%-I:%M%p} Sydney is before the {SEND_FROM[0]}am send window "
-                  f"— exiting so a later attempt sends it")
+        if send_window(now_syd) == "closed":
+            print("Outside the Sydney Friday send window; no mail sent.")
             return
-        if state == "late":
-            print(f"{now_syd:%-I:%M%p} Sydney is past the window, sending anyway "
-                  f"rather than skipping the week")
+        if Path(MARKER).exists() and Path(MARKER).read_text().strip() == today:
+            print("Already sent this Sydney Friday; skipping.")
+            return
 
     now = datetime.now(timezone.utc)
     end = now + timedelta(days=DAYS_AHEAD)
@@ -425,9 +436,11 @@ def main():
     try:
         import weekend
         import email_body
-        blocks = weekend.lineup()
-        subj = email_body.subject(blocks)
-        body = email_body.build(blocks, weekend.watchlist(), weekend.sydney_bits(), owner)
+        blocks = weekend.lineup(now_syd)
+        if not blocks:
+            raise ValueError("No weekend listings in radar page")
+        subj = email_body.subject(blocks, now_syd)
+        body = email_body.build(blocks, weekend.watchlist(), weekend.sydney_bits(), owner, now_syd)
         print(f"weekend lineup: {sum(len(b['events']) for b in blocks)} events "
               f"across {len(blocks)} tabs")
     except Exception as e:
@@ -436,7 +449,18 @@ def main():
         subj = f"BAWA Fight Radar, weekend of {syd_sat}"
         body = build_html(events, owner)
 
-    send(prefix + subj, body, include_subscribers=not one_off)
+    if not one_off:
+        ready = datetime.now(SYD)
+        if send_window(ready) == "prepare":
+            opens = ready.replace(hour=9, minute=0, second=0, microsecond=0)
+            clock.sleep(max(0, (opens - ready).total_seconds()))
+        ready = datetime.now(SYD)
+        if ready.date().isoformat() != today or send_window(ready) != "send":
+            print("Missed the Sydney Friday send window; no mail sent.")
+            return
+
+    send(prefix + subj, body, include_subscribers=not one_off,
+         message_id=None if one_off else weekly_message_id(today))
     if one_off:
         print(f"{'test' if test else 'one-off'} send — marker left untouched, "
               f"the weekly send is unaffected")

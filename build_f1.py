@@ -192,7 +192,7 @@ def hero(r, label):
         <div class="fight hd">{esc(gp_name(r))}
           <small>{esc(verdict)} — all times below are Sydney</small>
         </div>
-        <div class="when">Race · <span class="t">{syd(r['race']):%a %-d %b, %-I:%M%p} AEST</span></div>
+        <div class="when">Race · <span class="t">{syd(r['race']):%a %-d %b, %-I:%M%p} {syd(r['race']):%Z}</span></div>
         <div class="meta">Full weekend, converted from the circuit's local time</div>
         <ul class="mc">{lis}</ul>
         <div class="btns">

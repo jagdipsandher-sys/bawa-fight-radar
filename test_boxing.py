@@ -33,7 +33,10 @@ class BoxingRadarTests(unittest.TestCase):
         events = build_boxing.load_events(datetime(2026, 10, 25, tzinfo=timezone.utc))
         counts = {category: len([event for event in events if event["category"] == category])
                   for category in build_boxing.CATEGORY_META}
-        self.assertEqual(counts, {"heavyweight": 3, "notable": 2, "exhibition": 1})
+        # The calendar is rolling. Additional confirmed fights must not break
+        # this test of the original three category lanes.
+        for category, minimum in {"heavyweight": 3, "notable": 2, "exhibition": 1}.items():
+            self.assertGreaterEqual(counts[category], minimum)
 
     def test_email_does_not_invent_a_time_for_date_only_fight(self):
         events = load_boxing(

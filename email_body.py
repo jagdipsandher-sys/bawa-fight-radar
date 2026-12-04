@@ -16,7 +16,9 @@ which reads the live radar page, so a quiet weekend produces a short email
 rather than a padded one.
 """
 import os
-from datetime import datetime
+import re
+from html import escape
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SYD = ZoneInfo("Australia/Sydney")
@@ -42,19 +44,23 @@ def subject(blocks, when=None):
     No dashes. Australian events win, then the NRL, then whatever is left.
     """
     when = when or datetime.now(SYD)
-    sat = when + __import__("datetime").timedelta(days=(5 - when.weekday()) % 7)
-    bits = []
+    sat = when + timedelta(days=(5 - when.weekday()) % 7)
+    bits, seen = [], set()
+
+    def add(event):
+        name = event["name"].strip()
+        key = re.sub(r"[\W_]+", "", name.casefold())
+        if key and key not in seen:
+            seen.add(key)
+            bits.append(name)
+
+    local = next((e for b in blocks for e in b["events"]
+                  if e.get("venue_country") == "AU"), None)
+    if local:
+        add(local)
     for b in blocks:
-        for e in b["events"]:
-            if e.get("aus"):
-                bits.append(e["name"])
-                break
-        if bits:
-            break
-    for b in blocks:
-        lab = b["label"]
-        if lab in ("NRL", "UFC") and len(bits) < 3:
-            bits.append(b["events"][0]["name"])
+        if b["label"] in ("NRL", "UFC") and b["events"]:
+            add(b["events"][0])
     if not bits:
         return f"BAWA Radar: whats on this weekend, {sat:%d %b}"
     head = ", ".join(bits[:2])
@@ -68,7 +74,7 @@ def greeting(blocks, when=None):
     aus = None
     for b in blocks:
         for e in b["events"]:
-            if e.get("aus"):
+            if e.get("venue_country") == "AU":
                 aus = e
                 break
         if aus:
@@ -88,16 +94,17 @@ def _row(label, e, tab):
     link = f"{SITE}#{ANCHOR.get(tab, '')}"
     flag = ('<span style="background:#00247d;color:#ffffff;font-size:9px;'
             'letter-spacing:2px;padding:2px 6px;font-weight:bold;">IN AUSTRALIA</span> '
-            if e.get("aus") else "")
+            if e.get("venue_country") == "AU" else "")
+    detail = " · ".join(v for v in (e.get("venue"), e.get("sub")) if v)
     sub = (f'<div style="font-size:12px;color:#6b6b6b;padding-top:3px;line-height:1.45;">'
-           f'{e["sub"]}</div>' if e.get("sub") else "")
+           f'{escape(detail)}</div>' if detail else "")
     return f"""
       <tr><td style="padding:12px 20px;border-bottom:1px solid #ececec;">
         <div style="font-size:10px;color:#6b6b6b;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">
           <span style="background:#000000;color:#ffffff;padding:2px 7px;letter-spacing:2px;">{label}</span>
-          &nbsp;{e['day']}</div>
+          &nbsp;{escape(e['day'])}</div>
         <div style="font-family:{HD};font-size:19px;font-weight:bold;color:#1b1b1b;text-transform:uppercase;padding:5px 0 2px;">
-          {flag}<a href="{link}" style="color:#1b1b1b;text-decoration:none;">{e['name']}</a></div>
+          {flag}<a href="{link}" style="color:#1b1b1b;text-decoration:none;">{escape(e['name'])}</a></div>
         {sub}
       </td></tr>"""
 
@@ -108,7 +115,7 @@ def build(blocks, series=None, sydney=None, owner="", when=None):
 
     hello = "".join(
         f'<div style="font-size:15px;color:#1b1b1b;line-height:1.6;padding-bottom:10px;">{l}</div>'
-        for l in greeting(blocks, when))
+        for l in map(escape, greeting(blocks, when)))
 
     extras = ""
     if series:

@@ -155,7 +155,7 @@ def row(g):
     verdict, band = watchability(g)
     ha = '<span class="badge home">Home</span>' if g["home"] else '<span class="badge away">Away</span>'
     return f"""      <tr{' class="big"' if band == 'good' else ''} data-sport="utd" data-ends="{ends(g)}" data-card="{cid(g)}">
-        <td class="d">{syd(g['when']):%a %-d %b}<small>{syd(g['when']):%-I:%M%p} AEST</small></td>
+        <td class="d">{syd(g['when']):%a %-d %b}<small>{syd(g['when']):%-I:%M%p} {syd(g['when']):%Z}</small></td>
         <td><span class="sporttag b">{esc(g['abbr'])}</span></td>
         <td>{crest(g['logo'], g['opponent'])}<span class="ev">{esc(title(g))}</span> {ha} {BADGE[band]}<br><span class="sub">{esc(verdict)} · {esc(g['comp'])}</span></td>
         <td>{esc(g['venue'])}</td>
