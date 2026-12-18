@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAWA Radar — Fights · Sport · Comedy · Movies · Series</title>
+<title>BAWA Radar — Fights · Sport · What’s On Near Me · Comedy · Movies · Series</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -329,15 +329,68 @@
   .radar-intro strong{display:block;font-size:1.18rem;text-transform:uppercase;margin-bottom:3px;
     font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
   .radar-intro p{color:var(--grey);font-size:.88rem;max-width:76ch}
-  .sydney-filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
-  .sydney-filters button{
-    border:1px solid #aaa;background:#fff;color:var(--ink);cursor:pointer;padding:7px 11px;
-    font:800 .7rem "Barlow Condensed","Arial Narrow",Arial,sans-serif;
-    letter-spacing:.09em;text-transform:uppercase;
-  }
-  .sydney-filters button:hover{border-color:#000}
-  .sydney-filters button.active{
-    background:var(--red);border-color:var(--red);color:#fff;
+  /* What's On */
+  #pane-sydney{--local-hd:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+  #pane-sydney :is(button,input,select):where(:not(.section-switcher button)){font:inherit;color:inherit;border:1px solid #c7c7c7;background:white;cursor:pointer;border-radius:0}
+  #pane-sydney :is(button,select):hover{border-color:#111}
+  #pane-sydney :focus-visible{outline:3px solid #1683de;outline-offset:2px}
+  .local-area{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;align-items:end;gap:10px;background:#f4f4f4;border-top:3px solid #151515;padding:14px}
+  .local-area label{font:700 .82rem var(--local-hd);letter-spacing:.065em;text-transform:uppercase}
+  #pane-sydney .local-area :is(button,select,input){display:block;font:600 .9rem Arial,sans-serif;height:42px;padding:0 12px;margin-top:5px;min-width:0}
+  .local-entry{display:flex}
+  #pane-sydney #localInput{width:100%;font-size:16px;cursor:text}
+  #pane-sydney .local-entry button{background:var(--red);border-color:var(--red);color:white;font-weight:800;text-transform:uppercase}
+  #localMessage:not(:empty){color:#981515;padding:8px 0;font-size:.9rem}
+  .local-shortcuts,.local-dates,.local-types,.local-bar,.local-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  #pane-sydney .local-shortcuts button,#pane-sydney #localReset{background:none;color:#474747;border:none;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;padding:7px 4px}
+  #pane-sydney .local-shortcuts button:hover,#pane-sydney #localReset:hover{color:var(--red)}
+  .local-dates{border-bottom:1px solid #ccc;margin:10px 0 14px;gap:18px}
+  #pane-sydney .local-dates button{padding:8px 0;font:700 1.05rem var(--local-hd);text-transform:uppercase;border:0;border-bottom:3px solid transparent}
+  #pane-sydney .local-dates [aria-pressed=true]{color:var(--red);border-bottom-color:var(--red)}
+  #pane-sydney .local-types button{font-size:.81rem;font-weight:bold;padding:9px 11px;border-radius:22px}
+  #pane-sydney .local-types [aria-pressed=true]{background:#171717;color:white;border-color:#171717}
+  #pane-sydney #localFree{color:#00684f;border-color:#00684f}
+  #pane-sydney #localFree[aria-pressed=true]{background:#00684f;color:white}
+  .local-bar{justify-content:space-between;padding:15px 0 10px;font-size:.91rem}
+  #localGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+  .local-event{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;border:1px solid #ddd;background:white}
+  .local-photo{position:relative;height:168px;isolation:isolate;overflow:hidden;background:repeating-radial-gradient(ellipse at 90% 110%,transparent 0 10px,#ffffff16 11px 12px),linear-gradient(130deg,#132334,#146269);display:grid;place-items:center}
+  .local-photo.nye{background:repeating-radial-gradient(circle at 20% 120%,transparent 0 9px,#ffffff1c 10px 11px),linear-gradient(135deg,#261346,#823e64)}
+  .local-photo.christmas{background:repeating-radial-gradient(circle at 90% 110%,transparent 0 10px,#ffffff21 11px 12px),linear-gradient(135deg,#7f1321,#b0482b)}
+  .local-photo span{color:white;text-transform:uppercase;font:800 1.55rem var(--local-hd);letter-spacing:.035em;max-width:75%;text-align:center}
+  .local-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .local-photo time{position:absolute;left:12px;top:12px;padding:5px 10px;background:white;border-top:4px solid var(--red);text-align:center;box-shadow:0 1px 6px #0002;font:800 .86rem var(--local-hd);text-transform:uppercase}
+  .local-photo time b{display:block;font:800 1.6rem/1 var(--local-hd)}
+  .local-copy{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1;gap:6px}
+  .local-copy h3{font:800 1.5rem/1.05 var(--local-hd);letter-spacing:0;text-transform:uppercase;margin:0}
+  .local-when{color:var(--red2);font-weight:700;font-size:.8rem}
+  .local-copy p{font-size:.865rem;color:#474747}
+  .local-copy .local-price{font-weight:700;color:#151515}
+  .local-actions{margin-top:auto;padding-top:9px;gap:6px}
+  #pane-sydney .local-photo button{position:absolute;right:12px;top:12px;background:white;border:0;box-shadow:0 1px 6px #0003;color:#191919;font:700 .92rem var(--local-hd);padding:7px 12px;text-transform:uppercase}
+  #pane-sydney .local-actions :is(button,a),#pane-sydney #localMore{font:700 .85rem var(--local-hd);text-decoration:none;text-transform:uppercase;padding:8px 9px;letter-spacing:.02em;color:#171717;border:1px solid #ccc}
+  #pane-sydney .local-actions a:first-child,#pane-sydney #localMore{background:#111;color:#fff;border-color:#111}
+  #pane-sydney .local-actions :is(a,button):hover,#pane-sydney .local-actions .is-saved{background:var(--red);color:white;border-color:var(--red)}
+  #pane-sydney #localMore{margin:16px 0 0;width:100%;padding:12px}
+  .local-empty{padding:20px;background:#f6f6f6;border-left:4px solid var(--red)}
+  .local-source{font-size:.82rem;margin:23px 0;color:#555;line-height:1.65}
+  .local-source a{color:var(--red2)}
+  #localExplore{font-size:.95rem;font-weight:bold;display:inline-block;margin-bottom:9px}
+  @media(max-width:760px){
+    .local-area{grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px}
+    .local-place,#localGps{grid-column:1/-1}
+    .local-area select{width:100%}
+    .local-dates{gap:4px;justify-content:space-between}
+    #pane-sydney .local-dates button{font-size:clamp(.77rem,3.6vw,1rem)}
+    #pane-sydney .local-types button{font-size:.77rem;padding:8px 10px}
+    #pane-sydney .section-switcher{margin:12px 0}
+    #pane-sydney .section-switcher-label,#pane-sydney h2{display:none}
+    .local-shortcuts{gap:0 8px}
+    #pane-sydney .local-shortcuts button:nth-child(n+5){display:none}
+    #pane-sydney .local-area #localGps{margin:0;padding:0 4px;height:36px}
+    .local-dates{margin:2px 0 9px}
+    .local-bar{padding:8px 0}
+    #pane-sydney .local-types button{padding:7px 9px}
   }
   .radar-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
   .radar-stat{border:1px solid var(--faint);border-top:4px solid #000;background:#fff;padding:13px 15px}
@@ -489,7 +542,6 @@
   .sydney-note div{border:1px solid var(--faint);background:#fafafa;padding:12px}
   .sydney-note b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase}
   .sydney-note span{display:block;color:var(--grey);font-size:.78rem;margin-top:3px}
-  #sydneyEvents tr.sydney-hidden{display:none}
   @media(max-width:600px){
     .fight{font-size:1.45rem}
     .crest .big{font-size:1.75rem}
@@ -615,7 +667,7 @@ function imgFail(img, initials){
 <!-- ================= UNIVERSAL SEARCH ================= -->
 <div class="pane" id="pane-search">
   <h2>Search Everything</h2>
-  <div class="streaming-note"><b>One search across the whole radar:</b> find fighters, teams, comedians, movies, series, venues, streaming services and Sydney events. Results come only from the existing tabs—there are no recommendations.</div>
+  <div class="streaming-note"><b>One search across the whole radar:</b> find fighters, teams, comedians, movies, series, venues, streaming services and local events. Results come only from the existing tabs—there are no recommendations.</div>
   <form class="search-toolbar" role="search" onsubmit="submitRadarSearch(event)">
     <input id="radarSearchInput" type="search" aria-label="Search all radar sections" placeholder="Try a name, team, venue or streaming service…" autocomplete="off" oninput="runRadarSearch(this.value)">
     <button type="submit">Search</button>
@@ -628,7 +680,7 @@ function imgFail(img, initials){
     <button type="button" aria-pressed="false" data-search-filter="movies" onclick="setRadarSearchFilter('movies')">Movies</button>
     <button type="button" aria-pressed="false" data-search-filter="series" onclick="setRadarSearchFilter('series')">Series</button>
     <button type="button" aria-pressed="false" data-search-filter="food" onclick="setRadarSearchFilter('food')">Food</button>
-    <button type="button" aria-pressed="false" data-search-filter="sydney" onclick="setRadarSearchFilter('sydney')">Sydney</button>
+    <button type="button" aria-pressed="false" data-search-filter="sydney" onclick="setRadarSearchFilter('sydney')">What’s On</button>
     <button type="button" aria-pressed="false" data-search-filter="week" onclick="setRadarSearchFilter('week')">This Week</button>
     <button type="button" aria-pressed="false" data-search-filter="month" onclick="setRadarSearchFilter('month')">This Month</button>
     <button type="button" aria-pressed="false" data-search-filter="free" onclick="setRadarSearchFilter('free')">Free</button>
@@ -716,7 +768,7 @@ function imgFail(img, initials){
   <h2>Build Your Own Radar</h2>
   <div class="radar-intro">
     <strong>Your list, your call</strong>
-    <p>My Radar starts empty. Add only the fights, shows, films, teams, food places and Sydney events you want by tapping ♡ Save on their original tab. Dated events can use alerts; saved food places are refreshed live from Google instead. Nothing is recommended, followed or added automatically.</p>
+    <p>My Radar starts empty. Add only the fights, shows, films, teams, food places and local events you want by tapping ♡ Save on their original tab. Dated events can use alerts; saved food places are refreshed live from Google instead. Nothing is recommended, followed or added automatically.</p>
   </div>
 
   <div class="radar-stats" aria-label="My Radar summary">
@@ -769,117 +821,51 @@ function imgFail(img, initials){
   <footer>My Radar is entirely manual. Saved, Alerts and Planner contain only items you choose; nothing is added or recommended automatically.</footer>
 </div><!-- /pane-myradar -->
 
-<!-- ================= TAB 2 · WHAT'S ON SYDNEY ================= -->
+<!-- ================= WHAT'S ON NEAR ME ================= -->
 <div class="pane" id="pane-sydney">
-  <h2>This Weekend In Sydney</h2>
-  <div class="streaming-note"><b>A curated Sydney weekend, not an endless noticeboard:</b> major festivals, food and wine, exhibitions, family days and one-off experiences worth leaving the house for. Official organiser details only.</div>
-
-  <div class="hero">
-    <div class="card" data-slot="sydneyfood" data-ends="2026-08-23T17:00:00+10:00">
-      <div class="sport">Food &amp; Drink &nbsp;<span class="badge ppv">This Weekend</span> <span class="badge soon"><span class="cd" data-until="2026-08-21"></span></span></div>
-      <div class="faces promo-art"><img src="https://carriageworks.com.au/wp-content/uploads/WebTilewinterlfm.png" alt="The Little Food Market official artwork" onerror="imgFail(this,'LF')"></div>
-      <div class="inner">
-        <div class="fight hd">The Little Food Market<small>More than 180 Australian and New Zealand producers, tastings, demonstrations and street food</small></div>
-        <div class="when">Fri 21 – Sun 23 Aug · <span class="t">from $15</span></div>
-        <div class="meta">Carriageworks · Eveleigh</div>
-        <div class="btns"><a class="btn red" href="https://thelittlefoodmarket.com/sydney/tickets">Tickets</a><button class="btn ghost" onclick="openCard('syd_little_food')">Details</button><button class="btn ghost" onclick="addCal('syd_little_food')">+ Calendar</button></div>
+  <script type="application/json" id="localEvents">{"checked":{"Sydney":"2026-12-18","Brisbane":"2026-12-18"},"zones":{"Sydney":"Australia/Sydney","Brisbane":"Australia/Brisbane","Adelaide":"Australia/Adelaide","Darwin":"Australia/Darwin","Hobart":"Australia/Hobart","Perth":"Australia/Perth","Melbourne":"Australia/Melbourne","Canberra":"Australia/Sydney","Newcastle":"Australia/Sydney","Wollongong":"Australia/Sydney","Gold Coast":"Australia/Brisbane"},"events":[{"id":"syd_harbour","city":"Sydney","name":"Christmas by the Harbour","venue":"Watermans Cove, Barangaroo","lat":-33.8643,"lng":151.2008,"tags":["christmas","family","food","free"],"price":"Free to explore · dining extra","detail":"See the waterfront Christmas tree and wander the promenade. Book festive meals separately with each venue.","url":"https://www.barangaroo.com/whats-on/campaigns/christmas-at-barangaroo","image":"https://www.barangaroo.com/getmedia/21f82b2b-bdcc-4de0-b7c3-b57f2da3e937/XmasTreePrecinct_Barangaroo_PNSW_Credit_CassandraHannagan-43.jpg","untimed":true,"sessions":[["2026-12-18T00:00:00+11:00","2026-12-19T00:00:00+11:00"],["2026-12-19T00:00:00+11:00","2026-12-20T00:00:00+11:00"],["2026-12-20T00:00:00+11:00","2026-12-21T00:00:00+11:00"],["2026-12-21T00:00:00+11:00","2026-12-22T00:00:00+11:00"],["2026-12-22T00:00:00+11:00","2026-12-23T00:00:00+11:00"],["2026-12-23T00:00:00+11:00","2026-12-24T00:00:00+11:00"],["2026-12-24T00:00:00+11:00","2026-12-25T00:00:00+11:00"],["2026-12-25T00:00:00+11:00","2026-12-26T00:00:00+11:00"]]},{"id":"syd_pier","city":"Sydney","name":"The Pier Social","venue":"Pier Pavilion, 3 Barangaroo Ave, Barangaroo","lat":-33.8642,"lng":151.2004,"tags":["christmas","music","food","free"],"price":"Free entry · food and drinks extra","detail":"Live music and DJs on the pier with Anason taking over the kitchen for the final weekend.","url":"https://www.barangaroo.com/whats-on/events/the-pier-social","image":"https://www.barangaroo.com/getmedia/ffafc972-7f0a-42ee-8267-05618663400b/ThePierSocial_Barangaroo_PNSW_Credit_CassandraHannagan-77.jpg","untimed":false,"sessions":[["2026-12-18T16:00:00+11:00","2026-12-18T21:00:00+11:00"],["2026-12-19T16:00:00+11:00","2026-12-19T21:00:00+11:00"]]},{"id":"syd_riviera","city":"Sydney","name":"ST-GERMAIN Club Riviera","venue":"Wulugul Walk, Barangaroo","lat":-33.8649,"lng":151.2011,"tags":["christmas","music","food"],"price":"Check venue prices","detail":"Look out for DJs and live performers on the waterfront. Check the programme for individual times.","url":"https://www.barangaroo.com/whats-on/events/club-riviera","image":"https://www.barangaroo.com/getmedia/c0ff68f6-df98-447c-8265-62f74badea1e/St-Germain-x-Ethan-Smart_16.jpg","untimed":true,"sessions":[["2026-12-18T00:00:00+11:00","2026-12-19T00:00:00+11:00"],["2026-12-19T00:00:00+11:00","2026-12-20T00:00:00+11:00"]]},{"id":"syd_coco","city":"Sydney","name":"Christmas Day at Bottega Coco","venue":"300 Barangaroo Ave, Barangaroo","lat":-33.864,"lng":151.2017,"tags":["christmas","food","family"],"price":"$140 adults · $45 kids + 15% surcharge","detail":"Four courses for Christmas lunch. Drinks cost extra. Check availability and book with the restaurant.","url":"https://www.barangaroo.com/whats-on/events/christmas-day-lunch-italian-4-course-menu","image":"https://www.barangaroo.com/getmedia/68f2b513-a9ff-45a0-83a3-8b34275aebb6/Bottega-Coco-Christmas-Day-Lunch-Barangaroo.jpg","untimed":false,"sessions":[["2026-12-25T11:30:00+11:00","2026-12-25T15:00:00+11:00"]]},{"id":"syd_crown","city":"Sydney","name":"Christmas at Crown Sydney","venue":"Crown Sydney, 1 Barangaroo Ave","lat":-33.8619,"lng":151.2011,"tags":["christmas","food"],"price":"Prices vary by restaurant","detail":"Compare Christmas Day dining at Crown, including Nobu and Pizza’Mare. Choose a restaurant for seating times and bookings.","url":"https://www.barangaroo.com/whats-on/events/christmas-at-crown-sydney","image":"https://www.barangaroo.com/getmedia/b56dff75-34b0-4f7b-b92f-559979aef2af/crown-sydney-christmas-dining-event.jpg","untimed":true,"sessions":[["2026-12-25T00:00:00+11:00","2026-12-26T00:00:00+11:00"]]},{"id":"syd_darling","city":"Sydney","name":"Darling Harbour Christmas Festival","venue":"Tumbalong Park, Darling Harbour","lat":-33.8753,"lng":151.2018,"tags":["christmas","festivals","family","music","free"],"price":"Free","detail":"Kids’ shows, choir performances and a dance party in the park. Santa is due at 8.15pm.","url":"https://www.darlingharbour.com/whats-on/events/christmas-festival","image":"https://www.darlingharbour.com/getmedia/0406a46e-bb3d-4587-8977-d60336d1c5ad/158_Darling-Harbour-Christmas-Santa-2021_credit_AnnaKucera.jpg","untimed":false,"sessions":[["2026-12-19T16:30:00+11:00","2026-12-19T21:00:00+11:00"]]},{"id":"syd_jolly","city":"Sydney","name":"Jolly Christmas Night Markets","venue":"First Fleet Park, The Rocks","lat":-33.8614,"lng":151.2091,"tags":["christmas","festivals","family","food","music","free"],"price":"Free entry · purchases extra","detail":"Shop for gifts, try festive street food and catch family shows around The Rocks and Circular Quay.","url":"https://www.therocks.com/whats-on/campaigns/jolly","image":"https://www.therocks.com/getmedia/06e74236-67ec-40d3-aead-185e5a1825f4/Jolly-Markets-Hero.jpg","untimed":false,"sessions":[["2026-12-18T16:00:00+11:00","2026-12-18T22:30:00+11:00"],["2026-12-19T16:00:00+11:00","2026-12-19T22:30:00+11:00"],["2026-12-20T16:00:00+11:00","2026-12-20T22:30:00+11:00"]]},{"id":"syd_martin_market","city":"Sydney","name":"Martin Place Christmas Markets","venue":"Martin Place, Sydney","lat":-33.8677,"lng":151.2098,"tags":["christmas","festivals","food","family","free"],"price":"Free entry · purchases extra","detail":"Browse the stalls for Christmas gifts and food, with late trading through Christmas Eve.","url":"https://whatson.cityofsydney.nsw.gov.au/events/martin-place-christmas-markets","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/6425/images/featured-n7zdo6.webp","untimed":false,"sessions":[["2026-12-18T11:00:00+11:00","2026-12-18T21:15:00+11:00"],["2026-12-19T11:00:00+11:00","2026-12-19T21:15:00+11:00"],["2026-12-20T11:00:00+11:00","2026-12-20T21:15:00+11:00"],["2026-12-21T11:00:00+11:00","2026-12-21T21:15:00+11:00"],["2026-12-22T11:00:00+11:00","2026-12-22T21:15:00+11:00"],["2026-12-23T11:00:00+11:00","2026-12-23T21:15:00+11:00"],["2026-12-24T11:00:00+11:00","2026-12-24T21:15:00+11:00"]]},{"id":"syd_martin_tree","city":"Sydney","name":"Martin Place Christmas Tree","venue":"Martin Place, Sydney","lat":-33.8677,"lng":151.2079,"tags":["christmas","family","free"],"price":"Free","detail":"See the tree light up every 15 minutes after dark. Christmas choirs perform earlier on selected evenings.","url":"https://whatson.cityofsydney.nsw.gov.au/events/martin-place-christmas-tree","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/7399/images/featured-whvhhh.webp","untimed":false,"sessions":[["2026-12-18T20:00:00+11:00","2026-12-19T00:00:00+11:00"],["2026-12-19T20:00:00+11:00","2026-12-20T00:00:00+11:00"],["2026-12-20T20:00:00+11:00","2026-12-21T00:00:00+11:00"],["2026-12-21T20:00:00+11:00","2026-12-22T00:00:00+11:00"],["2026-12-22T20:00:00+11:00","2026-12-23T00:00:00+11:00"],["2026-12-23T20:00:00+11:00","2026-12-24T00:00:00+11:00"],["2026-12-24T20:00:00+11:00","2026-12-25T00:00:00+11:00"],["2026-12-25T20:00:00+11:00","2026-12-26T00:00:00+11:00"],["2026-12-26T20:00:00+11:00","2026-12-27T00:00:00+11:00"],["2026-12-27T20:00:00+11:00","2026-12-28T00:00:00+11:00"],["2026-12-28T20:00:00+11:00","2026-12-29T00:00:00+11:00"],["2026-12-29T20:00:00+11:00","2026-12-30T00:00:00+11:00"],["2026-12-30T20:00:00+11:00","2026-12-31T00:00:00+11:00"],["2026-12-31T20:00:00+11:00","2027-01-01T00:00:00+11:00"],["2027-01-01T20:00:00+11:00","2027-01-02T00:00:00+11:00"],["2027-01-02T20:00:00+11:00","2027-01-03T00:00:00+11:00"],["2027-01-03T20:00:00+11:00","2027-01-04T00:00:00+11:00"],["2027-01-04T20:00:00+11:00","2027-01-05T00:00:00+11:00"],["2027-01-05T20:00:00+11:00","2027-01-06T00:00:00+11:00"],["2027-01-06T20:00:00+11:00","2027-01-07T00:00:00+11:00"],["2027-01-07T20:00:00+11:00","2027-01-08T00:00:00+11:00"],["2027-01-08T20:00:00+11:00","2027-01-09T00:00:00+11:00"],["2027-01-09T20:00:00+11:00","2027-01-10T00:00:00+11:00"],["2027-01-10T20:00:00+11:00","2027-01-11T00:00:00+11:00"],["2027-01-11T20:00:00+11:00","2027-01-12T00:00:00+11:00"],["2027-01-12T20:00:00+11:00","2027-01-13T00:00:00+11:00"]]},{"id":"syd_parra","city":"Sydney","name":"Parramatta Christmas Market","venue":"Centenary Square, Parramatta","lat":-33.8155,"lng":151.0026,"tags":["christmas","festivals","food","family","free"],"price":"Free entry · purchases extra","detail":"Shop for gifts and enjoy festive food around Parramatta Square and Centenary Square.","url":"https://atparramatta.com/whats-on/parramatta-christmas-market-0","untimed":false,"sessions":[["2026-12-18T11:00:00+11:00","2026-12-18T21:00:00+11:00"],["2026-12-19T11:00:00+11:00","2026-12-19T21:00:00+11:00"],["2026-12-20T11:00:00+11:00","2026-12-20T21:00:00+11:00"],["2026-12-21T11:00:00+11:00","2026-12-21T21:00:00+11:00"],["2026-12-22T11:00:00+11:00","2026-12-22T21:00:00+11:00"]]},{"id":"syd_reserve_nye","city":"Sydney","name":"New Year’s Eve Fireworks at Barangaroo Reserve","venue":"Barangaroo Reserve, Barangaroo","lat":-33.858,"lng":151.2012,"tags":["nye","family","music","free"],"price":"Free · limited capacity","detail":"Managed entry from 11am. Arrive early for a place to watch the 9pm and midnight fireworks. No guaranteed re-entry.","url":"https://www.barangaroo.com/whats-on/campaigns/new-year-s-eve","untimed":true,"sessions":[["2026-12-31T00:00:00+11:00","2027-01-01T00:00:00+11:00"]]},{"id":"syd_cardea","city":"Sydney","name":"The Final Toast at Cardea","venue":"Cardea, 300 Barangaroo Ave, Barangaroo","lat":-33.864,"lng":151.2017,"tags":["nye","music","food"],"price":"$80–$190","detail":"New Year’s Eve cabaret and circus show with a welcome drink. Adults only. Check dinner options when booking.","url":"https://www.barangaroo.com/whats-on/events/the-final-toast-nye-cabaret-show-dinner","image":"https://www.barangaroo.com/getmedia/a95aabef-ec7d-4447-acb8-bbbb83e5e24e/cardea-the-final-toast-nye-2026.png","untimed":false,"sessions":[["2026-12-31T19:00:00+11:00","2026-12-31T21:00:00+11:00"]]},{"id":"syd_coco_nye","city":"Sydney","name":"New Year’s Eve at Bottega Coco","venue":"300 Barangaroo Ave, Barangaroo","lat":-33.864,"lng":151.2017,"tags":["nye","food"],"price":"À la carte · menu prices","detail":"Book an evening table for seasonal Italian cooking on Barangaroo Avenue.","url":"https://www.barangaroo.com/whats-on/events/new-year-s-eve-italian-dining","image":"https://www.barangaroo.com/getmedia/e083cfdf-e3af-4ee5-a5d0-86cbeb1533b7/BNYE.jpg","untimed":true,"sessions":[["2026-12-31T00:00:00+11:00","2027-01-01T00:00:00+11:00"]]},{"id":"syd_cutaway","city":"Sydney","name":"Sydney Festival · The Party","venue":"The Cutaway, Nawi Cove, Barangaroo","lat":-33.8585,"lng":151.2017,"tags":["festivals","music","free"],"price":"Free · 18+","detail":"Doors at 10pm for a late night of live music and DJs. Check entry conditions before going.","url":"https://www.barangaroo.com/whats-on/events/the-party,-sydney-festival","image":"https://www.barangaroo.com/getmedia/a501e4cb-f803-4eb6-8517-ac990f16df67/sydney-festival-the-party-the-cutaway.jpg","untimed":true,"sessions":[["2027-01-08T00:00:00+11:00","2027-01-09T00:00:00+11:00"]]},{"id":"syd_yard","city":"Sydney","name":"The Yard Cinema","venue":"Barangaroo Reserve, Barangaroo","lat":-33.858,"lng":151.2012,"tags":["festivals","music","free"],"price":"Free","detail":"Australian films outdoors at Sydney Festival. Check the programme for start times and age ratings.","url":"https://www.sydneyfestival.org.au/events/the-yard-cinema","image":"https://content.sydneyfestivalcdn.org.au/2027/The%20Yard%20Cinema/The%20Yard%20cinema_meta_1200x630.png","untimed":true,"sessions":[["2027-01-09T00:00:00+11:00","2027-01-10T00:00:00+11:00"],["2027-01-10T00:00:00+11:00","2027-01-11T00:00:00+11:00"],["2027-01-12T00:00:00+11:00","2027-01-13T00:00:00+11:00"],["2027-01-13T00:00:00+11:00","2027-01-14T00:00:00+11:00"],["2027-01-14T00:00:00+11:00","2027-01-15T00:00:00+11:00"],["2027-01-15T00:00:00+11:00","2027-01-16T00:00:00+11:00"],["2027-01-16T00:00:00+11:00","2027-01-17T00:00:00+11:00"],["2027-01-17T00:00:00+11:00","2027-01-18T00:00:00+11:00"],["2027-01-19T00:00:00+11:00","2027-01-20T00:00:00+11:00"],["2027-01-20T00:00:00+11:00","2027-01-21T00:00:00+11:00"],["2027-01-21T00:00:00+11:00","2027-01-22T00:00:00+11:00"],["2027-01-22T00:00:00+11:00","2027-01-23T00:00:00+11:00"],["2027-01-23T00:00:00+11:00","2027-01-24T00:00:00+11:00"],["2027-01-24T00:00:00+11:00","2027-01-25T00:00:00+11:00"]]},{"id":"syd_markets","city":"Sydney","name":"Barangaroo Markets","venue":"Barangaroo South, Barangaroo","lat":-33.8657,"lng":151.2014,"tags":["festivals","food","free"],"price":"Free entry · purchases extra","detail":"The first market back in January. Browse local makers and food stalls by the water.","url":"https://www.barangaroo.com/whats-on/events/barangaroo-markets","image":"https://www.barangaroo.com/getmedia/8d1a69bc-a433-468b-9999-3aee2fb07974/BR-Markets-20-2-26-Low-Res-36.jpg","untimed":false,"sessions":[["2027-01-15T10:00:00+11:00","2027-01-15T16:00:00+11:00"]]},{"id":"syd_mardi_fair","city":"Sydney","name":"Sydney Mardi Gras Fair Day","venue":"Victoria Park, Camperdown","lat":-33.8852,"lng":151.1931,"tags":["festivals","music","food","free"],"price":"Free entry","detail":"Community stalls, food and live entertainment in Victoria Park.","url":"https://www.mardigras.org.au/2027-festival/signature-events/","image":"https://www.mardigras.org.au/wp-content/uploads/2026/11/share-img.jpg","untimed":false,"sessions":[["2027-02-14T10:00:00+11:00","2027-02-14T21:00:00+11:00"]]},{"id":"syd_easter_show","city":"Sydney","name":"Sydney Royal Easter Show","venue":"Sydney Showground, Sydney Olympic Park","lat":-33.8453,"lng":151.0684,"tags":["family","festivals","food"],"price":"Ticketed · check current prices","detail":"Animals, agricultural displays, rides and entertainment. Check the daily programme for hours.","url":"https://www.eastershow.com.au/ticket-information","untimed":true,"sessions":[["2027-03-19T00:00:00+11:00","2027-03-20T00:00:00+11:00"],["2027-03-20T00:00:00+11:00","2027-03-21T00:00:00+11:00"],["2027-03-21T00:00:00+11:00","2027-03-22T00:00:00+11:00"],["2027-03-22T00:00:00+11:00","2027-03-23T00:00:00+11:00"],["2027-03-23T00:00:00+11:00","2027-03-24T00:00:00+11:00"],["2027-03-24T00:00:00+11:00","2027-03-25T00:00:00+11:00"],["2027-03-25T00:00:00+11:00","2027-03-26T00:00:00+11:00"],["2027-03-26T00:00:00+11:00","2027-03-27T00:00:00+11:00"],["2027-03-27T00:00:00+11:00","2027-03-28T00:00:00+11:00"],["2027-03-28T00:00:00+11:00","2027-03-29T00:00:00+11:00"],["2027-03-29T00:00:00+11:00","2027-03-30T00:00:00+11:00"],["2027-03-30T00:00:00+11:00","2027-03-31T00:00:00+11:00"]]},{"id":"syd_vivid","city":"Sydney","name":"Vivid Sydney","venue":"Circular Quay, Sydney","lat":-33.861,"lng":151.211,"tags":["family","festivals","music","free"],"price":"Light walk free · some events ticketed","detail":"Explore harbour light installations. Check the programme for individual precincts, times and performances.","url":"https://www.vividsydney.com/info/about-vivid-sydney","untimed":true,"sessions":[["2027-05-28T00:00:00+10:00","2027-05-29T00:00:00+10:00"],["2027-05-29T00:00:00+10:00","2027-05-30T00:00:00+10:00"],["2027-05-30T00:00:00+10:00","2027-05-31T00:00:00+10:00"],["2027-05-31T00:00:00+10:00","2027-06-01T00:00:00+10:00"],["2027-06-01T00:00:00+10:00","2027-06-02T00:00:00+10:00"],["2027-06-02T00:00:00+10:00","2027-06-03T00:00:00+10:00"],["2027-06-03T00:00:00+10:00","2027-06-04T00:00:00+10:00"],["2027-06-04T00:00:00+10:00","2027-06-05T00:00:00+10:00"],["2027-06-05T00:00:00+10:00","2027-06-06T00:00:00+10:00"],["2027-06-06T00:00:00+10:00","2027-06-07T00:00:00+10:00"],["2027-06-07T00:00:00+10:00","2027-06-08T00:00:00+10:00"],["2027-06-08T00:00:00+10:00","2027-06-09T00:00:00+10:00"],["2027-06-09T00:00:00+10:00","2027-06-10T00:00:00+10:00"],["2027-06-10T00:00:00+10:00","2027-06-11T00:00:00+10:00"],["2027-06-11T00:00:00+10:00","2027-06-12T00:00:00+10:00"],["2027-06-12T00:00:00+10:00","2027-06-13T00:00:00+10:00"],["2027-06-13T00:00:00+10:00","2027-06-14T00:00:00+10:00"],["2027-06-14T00:00:00+10:00","2027-06-15T00:00:00+10:00"],["2027-06-15T00:00:00+10:00","2027-06-16T00:00:00+10:00"],["2027-06-16T00:00:00+10:00","2027-06-17T00:00:00+10:00"],["2027-06-17T00:00:00+10:00","2027-06-18T00:00:00+10:00"],["2027-06-18T00:00:00+10:00","2027-06-19T00:00:00+10:00"],["2027-06-19T00:00:00+10:00","2027-06-20T00:00:00+10:00"]]},{"id":"evt_bris_lights","city":"Brisbane","name":"City Hall Lights","venue":"King George Square, Brisbane City","lat":-27.4683,"lng":153.0241,"tags":["christmas","family","free"],"price":"Free","detail":"Head to the square to see Christmas projections light up City Hall each night.","url":"https://www.brisbane.qld.gov.au/events/city-hall-lights/213006351","image":"https://www.trumba.com/i/DgC2VqeXSoSpDmuCSiZeCLOL.jpg","untimed":false,"sessions":[["2026-12-18T19:30:00+10:00","2026-12-18T23:55:00+10:00"],["2026-12-19T19:30:00+10:00","2026-12-19T23:55:00+10:00"],["2026-12-20T19:30:00+10:00","2026-12-20T23:55:00+10:00"],["2026-12-21T19:30:00+10:00","2026-12-21T23:55:00+10:00"],["2026-12-22T19:30:00+10:00","2026-12-22T23:55:00+10:00"],["2026-12-23T19:30:00+10:00","2026-12-23T23:55:00+10:00"],["2026-12-24T19:30:00+10:00","2026-12-24T23:55:00+10:00"]]},{"id":"evt_bris_nye","city":"Brisbane","name":"The Lord Mayor’s New Year’s Eve Fireworks","venue":"South Bank, Brisbane","lat":-27.475,"lng":153.023,"tags":["nye","family","free"],"price":"Free","detail":"Early family fireworks at South Bank. A second display starts at midnight. Check the map for all four viewing precincts.","url":"https://www.brisbane.qld.gov.au/events/the-lord-mayor-s-new-year-s-eve-fireworks/214973812","image":"https://www.brisbane.qld.gov.au/content/brisbanecitycouncil/home/events/the-lord-mayor-s-new-year-s-eve-fireworks/214973812/images/DgC7p2MK6sPRce7W5-YS06zP.jpg","untimed":false,"sessions":[["2026-12-31T19:45:00+10:00","2026-12-31T19:55:00+10:00"]]},{"id":"evt_mel_square","city":"Melbourne","name":"Christmas Square","venue":"Fed Square, Melbourne","lat":-37.818,"lng":144.969,"tags":["christmas","family","free"],"price":"Free","detail":"Visit the giant tree, play on glowing swings and stay for the evening light and sound show.","url":"https://whatson.melbourne.vic.gov.au/things-to-do/christmas-square","image":"https://whatson.melbourne.vic.gov.au/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6IjM0NjJlYmMxLWI2NTUtNDQzYi05MjdjLTVjZjRiOTgzY2RiNCIsInB1ciI6ImJsb2JfaWQifX0=--d58f62953b55c241559ee17a804defc5386cbc7c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsxMDAwLDYwMF19LCJwdXIiOiJ2YXJpYXRpb24ifX0=--0d1dec94e96bf59e4e90ca4a7c11e516560ab297/ee1bc224-ae77-4a98-87dd-8f671e77083e.jpg","untimed":true,"sessions":[["2026-12-18T00:00:00+11:00","2026-12-19T00:00:00+11:00"],["2026-12-19T00:00:00+11:00","2026-12-20T00:00:00+11:00"],["2026-12-20T00:00:00+11:00","2026-12-21T00:00:00+11:00"],["2026-12-21T00:00:00+11:00","2026-12-22T00:00:00+11:00"],["2026-12-22T00:00:00+11:00","2026-12-23T00:00:00+11:00"],["2026-12-23T00:00:00+11:00","2026-12-24T00:00:00+11:00"],["2026-12-24T00:00:00+11:00","2026-12-25T00:00:00+11:00"],["2026-12-25T00:00:00+11:00","2026-12-26T00:00:00+11:00"]]},{"id":"evt_mel_nye","city":"Melbourne","name":"New Year’s Eve Celebration Zones","venue":"Flagstaff Gardens, Melbourne","lat":-37.8102,"lng":144.9545,"tags":["nye","family","music","free"],"price":"Free","detail":"Fireworks at 9.30pm and midnight. Other celebration zones include Docklands and Kings Domain.","url":"https://whatson.melbourne.vic.gov.au/things-to-do/new-years-eve-celebration-zones-2026","image":"https://whatson.melbourne.vic.gov.au/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6IjNiYTIyZGI1LTQ0NDEtNDFhNC1hYjljLTFiMDBhYTQ2NjAxMCIsInB1ciI6ImJsb2JfaWQifX0=--9d63417418411ef96205851dde427ba3a70f6bf6/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOlsxMDAwLDYwMF19LCJwdXIiOiJ2YXJpYXRpb24ifX0=--0d1dec94e96bf59e4e90ca4a7c11e516560ab297/d55b734d-0b89-4448-a099-36de5fbcdf1c.jpg","untimed":false,"sessions":[["2026-12-31T18:00:00+11:00","2027-01-01T01:00:00+11:00"]]},{"id":"evt_adl_tree","city":"Adelaide","name":"Christmas Tree Experience","venue":"Victoria Square / Tarntanyangga, Adelaide","lat":-34.9286,"lng":138.6007,"tags":["christmas","family","free"],"price":"Free","detail":"See the new tree in the square. Light and sound shows run every 20 minutes from 8.30pm.","url":"https://www.experienceadelaide.com.au/whats-on/christmas-tree-experience/","untimed":false,"sessions":[["2026-12-18T20:30:00+10:30","2026-12-18T23:59:00+10:30"],["2026-12-19T20:30:00+10:30","2026-12-19T23:59:00+10:30"],["2026-12-20T20:30:00+10:30","2026-12-20T23:59:00+10:30"],["2026-12-21T20:30:00+10:30","2026-12-21T23:59:00+10:30"],["2026-12-22T20:30:00+10:30","2026-12-22T23:59:00+10:30"],["2026-12-23T20:30:00+10:30","2026-12-23T23:59:00+10:30"],["2026-12-24T20:30:00+10:30","2026-12-24T23:59:00+10:30"],["2026-12-25T20:30:00+10:30","2026-12-25T23:59:00+10:30"]]},{"id":"evt_perth_trail","city":"Perth","name":"Rio Tinto Christmas Lights Trail","venue":"Forrest Place, Perth","lat":-31.9522,"lng":115.8585,"tags":["christmas","family","free"],"price":"Free","detail":"Follow the city trail after dark. Forrest Place projections start around 7.45pm. Some stops finish earlier.","url":"https://www.visitperth.com/christmas-lights-trail/","untimed":false,"sessions":[["2026-12-18T18:00:00+08:00","2026-12-19T01:00:00+08:00"],["2026-12-19T18:00:00+08:00","2026-12-20T01:00:00+08:00"],["2026-12-20T18:00:00+08:00","2026-12-21T01:00:00+08:00"],["2026-12-21T18:00:00+08:00","2026-12-22T01:00:00+08:00"],["2026-12-22T18:00:00+08:00","2026-12-23T01:00:00+08:00"],["2026-12-23T18:00:00+08:00","2026-12-24T01:00:00+08:00"],["2026-12-24T18:00:00+08:00","2026-12-25T01:00:00+08:00"],["2026-12-25T18:00:00+08:00","2026-12-26T01:00:00+08:00"],["2026-12-26T18:00:00+08:00","2026-12-27T01:00:00+08:00"],["2026-12-27T18:00:00+08:00","2026-12-28T01:00:00+08:00"]]},{"id":"evt_can_market","city":"Canberra","name":"Old Bus Depot Christmas Markets","venue":"21 Wentworth Ave, Kingston ACT","lat":-35.315,"lng":149.143,"tags":["christmas","family","festivals","food","free"],"price":"Free entry · purchases extra","detail":"Meet Santa until 2pm and explore handmade gifts at the final Christmas market.","url":"https://events.canberra.com.au/whats-on/6aa21c8a2c69f05c77bb0034/old-bus-depot-christmas-markets","untimed":false,"sessions":[["2026-12-20T09:30:00+11:00","2026-12-20T14:30:00+11:00"]]},{"id":"evt_nt_trail","city":"Darwin","name":"Christmas Light Trail","venue":"Darwin Waterfront, Darwin","lat":-12.468,"lng":130.846,"tags":["christmas","family"],"price":"Check the waterfront programme","detail":"Walk the kilometre-long trail of light installations around the waterfront precinct.","url":"https://discover.darwin.nt.gov.au/events/christmas-light-trail-0","image":"https://discover.darwin.nt.gov.au/sites/default/files/styles/wide/public/migrate_images/XRuk2ILqr9OKlSl%252BrNTxg%253Db33af5f4-fa2f-4b1b-bf9c-956faf08f3af.jpeg?itok=QVQZF52-","untimed":false,"sessions":[["2026-12-18T17:00:00+09:30","2026-12-18T20:30:00+09:30"],["2026-12-19T17:00:00+09:30","2026-12-19T20:30:00+09:30"],["2026-12-20T17:00:00+09:30","2026-12-20T20:30:00+09:30"],["2026-12-21T17:00:00+09:30","2026-12-21T20:30:00+09:30"],["2026-12-22T17:00:00+09:30","2026-12-22T20:30:00+09:30"],["2026-12-23T17:00:00+09:30","2026-12-23T20:30:00+09:30"],["2026-12-24T17:00:00+09:30","2026-12-24T20:30:00+09:30"],["2026-12-25T17:00:00+09:30","2026-12-25T20:30:00+09:30"],["2026-12-26T17:00:00+09:30","2026-12-26T20:30:00+09:30"],["2026-12-27T17:00:00+09:30","2026-12-27T20:30:00+09:30"],["2026-12-28T17:00:00+09:30","2026-12-28T20:30:00+09:30"],["2026-12-29T17:00:00+09:30","2026-12-29T20:30:00+09:30"],["2026-12-30T17:00:00+09:30","2026-12-30T20:30:00+09:30"],["2026-12-31T17:00:00+09:30","2026-12-31T20:30:00+09:30"],["2027-01-01T17:00:00+09:30","2027-01-01T20:30:00+09:30"],["2027-01-02T17:00:00+09:30","2027-01-02T20:30:00+09:30"],["2027-01-03T17:00:00+09:30","2027-01-03T20:30:00+09:30"]]},{"id":"evt_can_nye","city":"Canberra","name":"New Year’s Eve Canberra","venue":"Lake Burley Griffin, Parkes ACT","lat":-35.2933,"lng":149.1321,"tags":["nye","family","music","free"],"price":"Free","detail":"From 6pm, bring a picnic to the lake or try the food vendors. Fireworks at 9pm and midnight.","url":"https://visitcanberra.com.au/events/63852fa33077468b7d0cbb38/new-years-eve-canberra","untimed":true,"sessions":[["2026-12-31T00:00:00+11:00","2027-01-01T00:00:00+11:00"]]},{"id":"evt_hob_santa","city":"Hobart","name":"Free Photos with Santa","venue":"Salamanca Market, Salamanca Place, Hobart","lat":-42.8866,"lng":147.3321,"tags":["christmas","family","festivals","free"],"price":"Free","detail":"Family photos with Santa at the market. Check Santa’s appearance times before heading out.","url":"https://www.salamancamarket.com.au/Entertainment","untimed":true,"sessions":[["2026-12-19T00:00:00+11:00","2026-12-20T00:00:00+11:00"]]},{"id":"evt_per_nye","city":"Perth","name":"New Year’s Eve in Perth","venue":"Langley Park, Perth","lat":-31.9615,"lng":115.871,"tags":["nye","family","free"],"price":"Free","detail":"Enjoy the rides at Langley Park. Other celebration areas include Elizabeth Quay and Supreme Court Gardens.","url":"https://www.visitperth.com/events/new-years-eve","untimed":false,"sessions":[["2026-12-31T17:00:00+08:00","2027-01-01T00:00:00+08:00"]]},{"id":"evt_adl_nye","city":"Adelaide","name":"New Year’s Eve at Elder Park","venue":"Elder Park, Adelaide","lat":-34.917,"lng":138.598,"tags":["nye","family","free"],"price":"Free","detail":"Bring a picnic, listen to live music and watch fireworks at 9pm and midnight.","url":"https://www.experienceadelaide.com.au/blog/where-to-celebrate-nye-2026-in-adelaide-city/","untimed":true,"sessions":[["2026-12-31T00:00:00+10:30","2027-01-01T00:00:00+10:30"]]},{"id":"evt_nt_nye","city":"Darwin","name":"New Year’s Eve at the Waterfront","venue":"Darwin Waterfront, Darwin","lat":-12.468,"lng":130.846,"tags":["nye","family","free"],"price":"Free","detail":"Family concert and fireworks at 9pm and midnight. Alcohol and smoke free.","url":"https://www.waterfront.nt.gov.au/new-year-s-eve-at-darwin-waterfront","untimed":false,"sessions":[["2026-12-31T17:00:00+09:30","2027-01-01T00:00:00+09:30"]]},{"id":"evt_hob_nye","city":"Hobart","name":"New Year’s Eve Fireworks","venue":"Hobart Waterfront, Hobart","lat":-42.8834,"lng":147.334,"tags":["nye","family","free"],"price":"Free from public viewing areas","detail":"Family fireworks at 9.30pm and a second display at midnight. Check council access and road closures.","url":"https://www.hobartcity.com.au/Things-To-Do/Upcoming-events/New-Years-Eve","untimed":true,"sessions":[["2026-12-31T00:00:00+11:00","2027-01-01T00:00:00+11:00"]]},{"id":"evt_gc_markets","city":"Gold Coast","name":"HOTA Christmas Twilight Markets","venue":"HOTA, 135 Bundall Road, Surfers Paradise QLD","lat":-28.0014,"lng":153.4161,"price":"Check organiser · purchases extra","tags":["christmas","food","festivals","family"],"detail":"Browse gifts and festive stalls under the stars in the HOTA precinct.","url":"https://experiencegoldcoast.com/events/hota-christmas-twilight-markets","untimed":false,"sessions":[["2026-12-19T16:00:00+10:00","2026-12-19T21:00:00+10:00"],["2026-12-20T16:00:00+10:00","2026-12-20T21:00:00+10:00"]]},{"id":"evt_gc_nye","city":"Gold Coast","name":"New Year’s Eve at Broadwater Parklands","venue":"Broadwater Parklands, Marine Parade, Southport QLD","lat":-27.966,"lng":153.418,"price":"Free entry","tags":["nye","music","family","free"],"detail":"Pack a picnic for a family evening of music and fireworks. Food vendors on site.","url":"https://experiencegoldcoast.com/events/new-years-eve-at-broadwater-parklands","untimed":false,"sessions":[["2026-12-31T17:00:00+10:00","2026-12-31T20:00:00+10:00"]]},{"id":"evt_wollongong_market","city":"Wollongong","name":"Crown Street Christmas Markets","venue":"Crown Street Mall, Wollongong NSW","lat":-34.425,"lng":150.895,"price":"Market purchases extra","tags":["christmas","food","festivals"],"detail":"A special Wednesday market for last-minute Christmas shopping in the city centre.","url":"https://www.wollongong.nsw.gov.au/council/news/articles/2026/december-2026/christmas-and-new-year-closures","untimed":false,"sessions":[["2026-12-23T08:00:00+11:00","2026-12-23T15:00:00+11:00"]]},{"id":"evt_wollongong_nye","city":"Wollongong","name":"New Year’s Eve at Wollongong Harbour","venue":"Osborne Park, Wollongong NSW","lat":-34.418,"lng":150.903,"price":"Free entry","tags":["nye","music","free","family"],"detail":"Harbour entertainment from 5pm and fireworks at 9pm. Food trucks in Osborne Park.","url":"https://wollongong.nsw.gov.au/community/events-and-programs/events/events/new-years-eve-2026","untimed":false,"sessions":[["2026-12-31T17:00:00+11:00","2026-12-31T21:10:00+11:00"]]},{"id":"evt_newcastle_olive","city":"Newcastle","name":"The Olive Tree Market","venue":"Civic Park, Newcastle NSW","lat":-32.93,"lng":151.772,"price":"Market purchases extra","tags":["christmas","festivals","food","music"],"detail":"Find locally made gifts, street food and live music at the last market before Christmas.","url":"https://theolivetreemarket.com.au/markets/","untimed":false,"sessions":[["2026-12-19T09:00:00+11:00","2026-12-19T14:00:00+11:00"]]},{"id":"evt_newcastle_nye","city":"Newcastle","name":"New Year’s Eve at Foreshore Park","venue":"Foreshore Park, Newcastle East NSW","lat":-32.925,"lng":151.789,"price":"Check council details · food extra","tags":["nye","music","family"],"detail":"A circus play space, roaming performers and live music lead up to the 9pm harbour fireworks.","url":"https://newcastle.nsw.gov.au/your-council/news-and-updates/latest-news/cracking-end-to-year-in-store-at-foreshore-park","untimed":false,"sessions":[["2026-12-31T17:00:00+11:00","2026-12-31T21:12:00+11:00"]]},{"id":"evt_syd_12891","name":"Carriageworks Twilight Christmas Market","city":"Sydney","venue":"Carriageworks, Wilson Street, Eveleigh NSW, Australia","lat":-33.893339,"lng":151.191946,"price":"Free","tags":["christmas","festivals","free"],"sessions":[["2026-12-22T16:00:00+11:00","2026-12-22T21:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/carriageworks-twilight-christmas-market","detail":"Markets \u0026 shopping · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/12891/images/tile-oqcupn.webp","feed":true},{"id":"evt_syd_6701","name":"Ai Weiwei, Mushrooms, 2026","city":"Sydney","venue":"140 George Street , The Rocks NSW 2000","lat":-33.860064,"lng":151.208954,"price":"Free","tags":["arts","free"],"sessions":[["2026-12-18T00:00:00+11:00","2026-12-18T23:59:59.999999+11:00"]],"untimed":true,"url":"https://whatson.cityofsydney.nsw.gov.au/events/ai-weiwei-mushrooms-2026","detail":"Art \u0026 exhibitions · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/6701/images/tile-5eyzkg.webp","feed":true},{"id":"evt_syd_738","name":"The Rocks walking tours","city":"Sydney","venue":"The Rocks, Sydney NSW 2000","lat":-33.85843,"lng":151.20852,"price":"See organiser for prices","tags":["community"],"sessions":[["2026-12-18T00:00:00+11:00","2026-12-18T23:59:59.999999+11:00"]],"untimed":true,"url":"https://whatson.cityofsydney.nsw.gov.au/events/the-rocks-walking-tours-1","detail":"Tours \u0026 experiences · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/738/images/tile-yonbns.webp","feed":true},{"id":"evt_syd_12971","name":"School Holidays at the Summit","city":"Sydney","venue":"3 Cumberland Street, The Rocks NSW 2000","lat":-33.857462,"lng":151.207829,"price":"See organiser for prices","tags":["family"],"sessions":[["2026-12-18T08:00:00+11:00","2026-12-18T20:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/school-holidays-at-the-summit","detail":"Children \u0026 family Tours \u0026 experiences · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/12971/images/tile-52xijc.webp","feed":true},{"id":"evt_syd_5330","name":"Discover the BridgeMuseum","city":"Sydney","venue":"South-East Pylon, Sydney Harbour Bridge","lat":-33.854478,"lng":151.209359,"price":"See organiser for prices","tags":["family","arts"],"sessions":[["2026-12-18T09:00:00+11:00","2026-12-18T18:30:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/school-holiday-activities-at-the-bridgemuseum","detail":"Children \u0026 family Tours \u0026 experiences · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/5330/images/tile-llh6ur.webp","feed":true},{"id":"evt_syd_12968","name":"School Holiday Activites at the BridgeMuseum","city":"Sydney","venue":"South-East Pylon, Sydney Harbour Bridge","lat":-33.854478,"lng":151.209359,"price":"See organiser for prices","tags":["family","arts"],"sessions":[["2026-12-18T09:00:00+11:00","2026-12-18T18:30:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/school-holiday-adventure-at-the-bridgemuseum","detail":"Children \u0026 family Tours \u0026 experiences · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/12968/images/tile-xfk7t0.webp","feed":true},{"id":"evt_syd_11792","name":"Christmas at Hay St","city":"Sydney","venue":"Hay St Market, Hay Street, Haymarket NSW, Australia","lat":-33.879798,"lng":151.203853,"price":"Free","tags":["christmas","festivals","free"],"sessions":[["2026-11-07T08:00:00+11:00","2026-12-20T18:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/christmas-at-hay-st","detail":"Festivals \u0026 parties · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/11792/images/tile-cail0a.webp","feed":true},{"id":"evt_syd_10584","name":"Discover our community book exchange","city":"Sydney","venue":"Corner John and Mount Streets, Pyrmont NSW 2009","lat":-33.8679,"lng":151.192,"price":"Free","tags":["community","free"],"sessions":[["2026-11-12T10:00:00+11:00","2026-12-24T16:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/discover-our-community-book-exchange","detail":"Books \u0026 film · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/10584/images/tile-6qqm00.webp","feed":true},{"id":"evt_syd_9383","name":"Homegrown Christmas at The Rocks","city":"Sydney","venue":"The Rocks, Sydney NSW 2000","lat":-33.85843,"lng":151.20852,"price":"Free","tags":["christmas","festivals","food","free"],"sessions":[["2026-12-18T00:00:00+11:00","2026-12-18T23:59:59.999999+11:00"]],"untimed":true,"url":"https://whatson.cityofsydney.nsw.gov.au/events/homegrown-christmas-at-the-rocks","detail":"Markets \u0026 shopping Food \u0026 drink · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/9383/images/tile-218ido.webp","feed":true},{"id":"evt_syd_15240","name":"City of Sydney Basketball Summer Holiday Camps","city":"Sydney","venue":"53 Maddox Street, Alexandria NSW, Australia","lat":-33.908177,"lng":151.195357,"price":"See organiser for prices","tags":["family"],"sessions":[["2026-12-11T09:30:00+11:00","2027-01-22T15:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/city-of-sydney-basketball-summer-holiday-camps","detail":"Sports \u0026 fitness Children \u0026 family · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/15240/images/tile-nticly.webp","feed":true},{"id":"evt_syd_6681","name":"Choirs in the City: Martin Place","city":"Sydney","venue":"Martin Place, Sydney NSW 2000","lat":-33.867703,"lng":151.209836,"price":"Free","tags":["music","free"],"sessions":[["2026-12-18T18:00:00+11:00","2026-12-18T20:00:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/choirs-in-the-city-martin-place","detail":"Music \u0026 concerts · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/6681/images/tile-xjpdep.webp","feed":true},{"id":"evt_syd_7784","name":"Sydney Town Hall organ recitals","city":"Sydney","venue":"483 George Street","lat":-33.8731,"lng":151.2061,"price":"Free","tags":["music","free"],"sessions":[["2026-12-23T13:00:00+11:00","2026-12-23T14:30:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/sydney-town-hall-organ-recitals","detail":"Music \u0026 concerts · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/7784/images/tile-6tjjne.webp","feed":true},{"id":"evt_syd_12921","name":"Sydney Town Hall Christmas lights show","city":"Sydney","venue":"483 George Street","lat":-33.8731,"lng":151.2061,"price":"Free","tags":["christmas","arts","free"],"sessions":[["2026-12-18T20:00:00+11:00","2026-12-18T23:59:00+11:00"]],"untimed":false,"url":"https://whatson.cityofsydney.nsw.gov.au/events/sydney-town-hall-christmas-lights-show","detail":"Art \u0026 exhibitions · City of Sydney","image":"https://whatson.cityofsydney.nsw.gov.au/api/v1/events/events/12921/images/tile-ch9620.webp","feed":true},{"id":"evt_bne_6eb32b9024a18e","name":"Christmas Tiny Doors","city":"Brisbane","venue":"Queen Street Mall, Brisbane City","lat":-27.46963,"lng":153.025271,"price":"Free","tags":["christmas","family","free"],"untimed":true,"url":"https://www.brisbane.qld.gov.au/events/christmas-tiny-doors/213006371","sessions":[["2026-12-18T00:00:00+10:00","2026-12-19T00:00:00+10:00"],["2026-12-19T00:00:00+10:00","2026-12-20T00:00:00+10:00"],["2026-12-20T00:00:00+10:00","2026-12-21T00:00:00+10:00"],["2026-12-21T00:00:00+10:00","2026-12-22T00:00:00+10:00"],["2026-12-22T00:00:00+10:00","2026-12-23T00:00:00+10:00"],["2026-12-23T00:00:00+10:00","2026-12-24T00:00:00+10:00"],["2026-12-24T00:00:00+10:00","2026-12-25T00:00:00+10:00"],["2026-12-25T00:00:00+10:00","2026-12-26T00:00:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgA8fkVA9V8d2ozWSi5TbuGV.jpg","feed":true},{"id":"evt_bne_09af827f5720f7","name":"What's In The Woods? Christmas Special - Backbone Theatre For Babies","city":"Brisbane","venue":"Seven Hills Hub","lat":-27.4774835,"lng":153.0735009,"price":"Various. See website","tags":["christmas","family","music","arts"],"untimed":true,"url":"https://www.brisbane.qld.gov.au/events/what-s-in-the-woods-christmas-special-backbone-theatre-for-babies/214107864","sessions":[["2026-12-18T00:00:00+10:00","2026-12-19T00:00:00+10:00"],["2026-12-19T00:00:00+10:00","2026-12-20T00:00:00+10:00"]],"detail":"Workshops · Brisbane City Council","image":"https://www.trumba.com/i/DgBP8-XfCsgccNTTpK7yMgk2.jpg","feed":true},{"id":"evt_bne_6f74b658cdc818","name":"South Bank's Christmas Gift Markets","city":"Brisbane","venue":"South Bank, Brisbane City","lat":-27.474297,"lng":153.020581,"price":"Free","tags":["christmas","festivals","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/south-bank-s-christmas-gift-markets/213622462","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T20:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T20:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T20:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T20:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T20:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T20:00:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgBNQgh7dcqJzmK0Sigj9T8z.jpg","feed":true},{"id":"evt_bne_e5ddf2817c8b6a","name":"BrisStyle Twilight Markets","city":"Brisbane","venue":"King George Square, Brisbane City","lat":-27.4684168,"lng":153.0241299,"price":"Free","tags":["christmas","festivals","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/brisstyle-twilight-markets/213228008","sessions":[["2026-12-18T16:00:00+10:00","2026-12-18T21:00:00+10:00"]],"detail":"Markets · Brisbane City Council","image":"https://www.trumba.com/i/DgDdvB65ejuRLyYOMAmXLq5P.png","feed":true},{"id":"evt_bne_83ce4648ddd402","name":"Christmas on Queen","city":"Brisbane","venue":"Queen Street Mall, Brisbane City","lat":-27.46963,"lng":153.025271,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-on-queen/213212740","sessions":[["2026-12-18T16:00:00+10:00","2026-12-18T20:00:00+10:00"],["2026-12-19T11:00:00+10:00","2026-12-19T15:00:00+10:00"],["2026-12-19T16:00:00+10:00","2026-12-19T20:00:00+10:00"],["2026-12-20T11:00:00+10:00","2026-12-20T15:00:00+10:00"],["2026-12-20T16:00:00+10:00","2026-12-20T20:00:00+10:00"],["2026-12-21T11:00:00+10:00","2026-12-21T15:00:00+10:00"],["2026-12-21T16:00:00+10:00","2026-12-21T20:00:00+10:00"],["2026-12-22T11:00:00+10:00","2026-12-22T15:00:00+10:00"],["2026-12-22T16:00:00+10:00","2026-12-22T20:00:00+10:00"],["2026-12-23T11:00:00+10:00","2026-12-23T15:00:00+10:00"],["2026-12-23T16:00:00+10:00","2026-12-23T20:00:00+10:00"],["2026-12-24T11:00:00+10:00","2026-12-24T15:00:00+10:00"],["2026-12-24T16:00:00+10:00","2026-12-24T20:00:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgBSZRtwNvuDQNs%2ADiypqa1E.jpg","feed":true},{"id":"evt_bne_e23f9952fe850f","name":"Eat Street Northshore Christmas","city":"Brisbane","venue":"Northshore Riverside Park, Hamilton","lat":-27.444691,"lng":153.085008,"price":"$6, kids under 13 years free","tags":["christmas","festivals"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/eat-street-northshore-christmas/213431701","sessions":[["2026-12-18T16:00:00+10:00","2026-12-18T22:00:00+10:00"],["2026-12-19T16:00:00+10:00","2026-12-19T22:00:00+10:00"],["2026-12-20T16:00:00+10:00","2026-12-20T22:00:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgDyp0ZvusiOK78XtgudgFlI.jpg","feed":true},{"id":"evt_bne_84fd130f7f0539","name":"Starz Christmas Spectacular","city":"Brisbane","venue":"Queen Street Mall, Brisbane City","lat":-27.46963,"lng":153.025271,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/starz-christmas-spectacular/213223275","sessions":[["2026-12-18T17:00:00+10:00","2026-12-18T19:30:00+10:00"],["2026-12-19T17:00:00+10:00","2026-12-19T19:30:00+10:00"],["2026-12-20T17:00:00+10:00","2026-12-20T19:30:00+10:00"],["2026-12-21T17:00:00+10:00","2026-12-21T19:30:00+10:00"],["2026-12-22T17:00:00+10:00","2026-12-22T19:30:00+10:00"],["2026-12-23T17:00:00+10:00","2026-12-23T19:30:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgBzCrD4KWDrau1JqLT6lmc-.jpg","feed":true},{"id":"evt_bne_eae4d49b89753b","name":"Tea and Trivia: Christmas edition","city":"Brisbane","venue":"Banyo Library","lat":-27.374391,"lng":153.078259,"price":"Free","tags":["christmas","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/tea-and-trivia-christmas-edition/210128964","sessions":[["2026-12-19T10:30:00+10:00","2026-12-19T11:30:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDS%2AweMyuWttX0G4pKCwJHo.jpg","feed":true},{"id":"evt_bne_fda17bb28047fa","name":"The Magic \u0026 Circus Show: Christmas Edition","city":"Brisbane","venue":"Queen Street Mall, Brisbane City","lat":-27.46963,"lng":153.025271,"price":"Free","tags":["christmas","family","music","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/the-magic-circus-show-christmas-edition/213009393","sessions":[["2026-12-19T12:00:00+10:00","2026-12-19T13:30:00+10:00"],["2026-12-20T12:00:00+10:00","2026-12-20T13:30:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgBmVgnrhOWXTK4Dw3wKO2nc.jpg","feed":true},{"id":"evt_bne_a8028b6413d865","name":"Christmas remade","city":"Brisbane","venue":"New Farm Library","lat":-27.467293,"lng":153.049629,"price":"Free","tags":["christmas","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-remade/210189073","sessions":[["2026-12-19T13:00:00+10:00","2026-12-19T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDS%2AweMyuWttX0G4pKCwJHo.jpg","feed":true},{"id":"evt_bne_6a48fc26e46d83","name":"Make and create: Christmas","city":"Brisbane","venue":"Zillmere Library","lat":-27.360137,"lng":153.040792,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/make-and-create-christmas/211645809","sessions":[["2026-12-19T13:00:00+10:00","2026-12-19T14:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_04138fe7699ed8","name":"Echoes of Christmas 2026","city":"Brisbane","venue":"St Andrew's Uniting Church, Brisbane City","lat":-27.465419242559086,"lng":153.02753524450034,"price":"From $23.81","tags":["christmas","music"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/echoes-of-christmas-2026/213244987","sessions":[["2026-12-19T17:00:00+10:00","2026-12-19T20:00:00+10:00"]],"detail":"Music · Brisbane City Council","image":"https://www.trumba.com/i/DgBiYKTXXXIw7v0xAajygDSX.jpg","feed":true},{"id":"evt_bne_8dbb6b79feca07","name":"Christmas in the library","city":"Brisbane","venue":"Wynnum Library","lat":-27.444995,"lng":153.17168,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-in-the-library/210188943","sessions":[["2026-12-21T10:00:00+10:00","2026-12-21T10:45:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_159afb69009559","name":"Fast, fun and funky Christmas","city":"Brisbane","venue":"Sherwood Arboretum, Sherwood","lat":-27.532897779069717,"lng":152.97424160434542,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/fast-fun-and-funky-christmas/215239056","sessions":[["2026-12-21T10:00:00+10:00","2026-12-21T12:00:00+10:00"]],"detail":"Move Well Brisbane · Brisbane City Council","image":"https://www.trumba.com/i/DgAV3Op3mG-GTxwrTzwpKqTe.jpg","feed":true},{"id":"evt_bne_52a815d1afb9b7","name":"The Greatest Time of the Year","city":"Brisbane","venue":"Queen Street Mall, Brisbane City","lat":-27.46963,"lng":153.025271,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/the-greatest-time-of-the-year/213009408","sessions":[["2026-12-21T12:00:00+10:00","2026-12-21T13:30:00+10:00"],["2026-12-22T12:00:00+10:00","2026-12-22T13:30:00+10:00"],["2026-12-23T12:00:00+10:00","2026-12-23T13:30:00+10:00"],["2026-12-24T12:00:00+10:00","2026-12-24T13:30:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgDCA174T56Hd0QPS97tBy4v.jpg","feed":true},{"id":"evt_bne_ce945c50049341","name":"BOOKED OUT: Cartoon Christmas card workshop","city":"Brisbane","venue":"Brisbane Square Library","lat":-27.470823,"lng":153.022702,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-cartoon-christmas-card-workshop/209943783","sessions":[["2026-12-21T14:00:00+10:00","2026-12-21T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDRJaTL-WwZvIhJ-X9brp97.jpg","feed":true},{"id":"evt_bne_8ad68054ca18da","name":"BOOKED OUT - Christmas Family Magic Show","city":"Brisbane","venue":"Garden City Library","lat":-27.562566,"lng":153.079953,"price":"Free","tags":["christmas","family","music","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-christmas-family-magic-show/211356458","sessions":[["2026-12-22T10:30:00+10:00","2026-12-22T11:15:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_59bb05190d71d6","name":"Gumtreekids messy play - Christmas","city":"Brisbane","venue":"New Farm Park, New Farm","lat":-27.469046,"lng":153.050932,"price":"See website","tags":["christmas","family","arts"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/gumtreekids-messy-play-christmas/213719736","sessions":[["2026-12-22T10:30:00+10:00","2026-12-22T12:00:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgAsolPHQvK2a-uLBw6carik.jpg","feed":true},{"id":"evt_bne_845dff90879bc4","name":"Diverse abilities: Christmas crafts","city":"Brisbane","venue":"New Farm Library","lat":-27.467293,"lng":153.049629,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/diverse-abilities-christmas-crafts/210189066","sessions":[["2026-12-22T13:00:00+10:00","2026-12-22T14:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDS%2AweMyuWttX0G4pKCwJHo.jpg","feed":true},{"id":"evt_bne_e8026eaf5957fb","name":"BOOKED OUT: Christmas in the library","city":"Brisbane","venue":"Mt Gravatt Library","lat":-27.538544,"lng":153.080277,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-christmas-in-the-library/211789506","sessions":[["2026-12-22T14:00:00+10:00","2026-12-22T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_bd5b0f778d0a28","name":"Booked Out - Cartoon Christmas card workshop","city":"Brisbane","venue":"Grange Library","lat":-27.425145,"lng":153.017607,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-cartoon-christmas-card-workshop/210194683","sessions":[["2026-12-22T14:00:00+10:00","2026-12-22T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDRJaTL-WwZvIhJ-X9brp97.jpg","feed":true},{"id":"evt_bne_476ff67bf0de94","name":"Family Christmas trivia","city":"Brisbane","venue":"Holland Park Library","lat":-27.523093,"lng":153.072057,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/family-christmas-trivia/209937114","sessions":[["2026-12-22T14:00:00+10:00","2026-12-22T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_9d3bc7a6ca077b","name":"Make and create: Christmas","city":"Brisbane","venue":"Mt Ommaney Library","lat":-27.549829,"lng":152.939326,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/make-and-create-christmas/211646697","sessions":[["2026-12-22T14:00:00+10:00","2026-12-22T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_8459082fed8bef","name":"BOOKED OUT: Christmas family magic show","city":"Brisbane","venue":"Carindale Library","lat":-27.501355,"lng":153.102748,"price":"Free","tags":["christmas","family","music","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-christmas-family-magic-show/210805120","sessions":[["2026-12-22T14:30:00+10:00","2026-12-22T15:15:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_4c972124394fc4","name":"Christmas Jumbo Funk","city":"Brisbane","venue":"Hamilton Library","lat":-27.437784,"lng":153.064249,"price":"Free","tags":["christmas","family","music","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-jumbo-funk/211201898","sessions":[["2026-12-22T14:30:00+10:00","2026-12-22T15:10:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_f73fd1320c90af","name":"Christmas Jumbo Funk","city":"Brisbane","venue":"Zillmere Library","lat":-27.360137,"lng":153.040792,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-jumbo-funk/212460991","sessions":[["2026-12-22T16:30:00+10:00","2026-12-22T17:10:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_36133af241a3d2","name":"Gumtreekids messy play - Christmas","city":"Brisbane","venue":"Oriel Park, Ascot","lat":-27.4292871732,"lng":153.057679781,"price":"See website","tags":["christmas","family","arts"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/gumtreekids-messy-play-christmas/213719771","sessions":[["2026-12-23T10:00:00+10:00","2026-12-23T11:30:00+10:00"]],"detail":"Christmas · Brisbane City Council","image":"https://www.trumba.com/i/DgDRFj26gyiWygXNAZfdOl-9.jpg","feed":true},{"id":"evt_bne_522d2b9ee8bf10","name":"Christmas in the library","city":"Brisbane","venue":"Banyo Library","lat":-27.374391,"lng":153.078259,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-in-the-library/210128991","sessions":[["2026-12-23T10:30:00+10:00","2026-12-23T11:30:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_579664966c2d21","name":"Christmas in the library","city":"Brisbane","venue":"Ashgrove Library","lat":-27.443944,"lng":152.987096,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/christmas-in-the-library/209940443","sessions":[["2026-12-23T14:00:00+10:00","2026-12-23T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_b16a9429e651e8","name":"Make and create: Christmas","city":"Brisbane","venue":"Indooroopilly Library","lat":-27.501145,"lng":152.97201,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/make-and-create-christmas/211979621","sessions":[["2026-12-23T14:00:00+10:00","2026-12-23T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgCeNcqYOKklSq5fncNbwzSw.jpg","feed":true},{"id":"evt_bne_86b31112e3237d","name":"Bug hotel workshop","city":"Brisbane","venue":"Garden City Library","lat":-27.562566,"lng":153.079953,"price":"Free","tags":["christmas","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/bug-hotel-workshop/209954719","sessions":[["2027-01-08T10:30:00+10:00","2027-01-08T11:30:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgAucMM3EqKnOy4BQoo7lo3c.jpg","feed":true},{"id":"evt_bne_a90e5e8d3199ec","name":"Artist in Residence: Renee Kire","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["arts","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/artist-in-residence-renee-kire/207044576","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T17:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T17:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T17:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T17:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T17:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T17:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T17:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T17:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T17:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T17:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T17:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T17:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T17:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T17:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T17:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T17:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T17:00:00+10:00"],["2027-01-04T10:00:00+10:00","2027-01-04T17:00:00+10:00"],["2027-01-05T10:00:00+10:00","2027-01-05T17:00:00+10:00"],["2027-01-06T10:00:00+10:00","2027-01-06T17:00:00+10:00"],["2027-01-07T10:00:00+10:00","2027-01-07T17:00:00+10:00"],["2027-01-08T10:00:00+10:00","2027-01-08T17:00:00+10:00"],["2027-01-09T10:00:00+10:00","2027-01-09T17:00:00+10:00"],["2027-01-10T10:00:00+10:00","2027-01-10T17:00:00+10:00"],["2027-01-11T10:00:00+10:00","2027-01-11T17:00:00+10:00"],["2027-01-12T10:00:00+10:00","2027-01-12T17:00:00+10:00"],["2027-01-13T10:00:00+10:00","2027-01-13T17:00:00+10:00"],["2027-01-14T10:00:00+10:00","2027-01-14T17:00:00+10:00"],["2027-01-15T10:00:00+10:00","2027-01-15T17:00:00+10:00"],["2027-01-16T10:00:00+10:00","2027-01-16T17:00:00+10:00"],["2027-01-17T10:00:00+10:00","2027-01-17T17:00:00+10:00"],["2027-01-18T10:00:00+10:00","2027-01-18T17:00:00+10:00"],["2027-01-19T10:00:00+10:00","2027-01-19T17:00:00+10:00"],["2027-01-20T10:00:00+10:00","2027-01-20T17:00:00+10:00"]],"detail":"Exhibitions · Brisbane City Council","image":"https://www.trumba.com/i/DgAw1Y409mpP76yjNoG8fyqG.jpg","feed":true},{"id":"evt_bne_cd408ed689fa98","name":"Little Artist’s Eye Spy","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/little-artist-s-eye-spy/194328457","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T17:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T17:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T17:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T17:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T17:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T17:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T17:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T17:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T17:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T17:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T17:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T17:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T17:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T17:00:00+10:00"]],"detail":"Workshops · Brisbane City Council","image":"https://www.trumba.com/i/DgDd7Os4YYIDbYGY9dqLDhED.jpg","feed":true},{"id":"evt_bne_69a91738dbd136","name":"Ron McBurnie: Under Moonlight","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["family","arts","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/ron-mcburnie-under-moonlight/215130750","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T17:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T17:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T17:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T17:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T17:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T17:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T17:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T17:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T17:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T17:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T17:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T17:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T17:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T17:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T17:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T17:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T17:00:00+10:00"],["2027-01-04T10:00:00+10:00","2027-01-04T17:00:00+10:00"],["2027-01-05T10:00:00+10:00","2027-01-05T17:00:00+10:00"],["2027-01-06T10:00:00+10:00","2027-01-06T17:00:00+10:00"],["2027-01-07T10:00:00+10:00","2027-01-07T17:00:00+10:00"],["2027-01-08T10:00:00+10:00","2027-01-08T17:00:00+10:00"],["2027-01-09T10:00:00+10:00","2027-01-09T17:00:00+10:00"],["2027-01-10T10:00:00+10:00","2027-01-10T17:00:00+10:00"],["2027-01-11T10:00:00+10:00","2027-01-11T17:00:00+10:00"],["2027-01-12T10:00:00+10:00","2027-01-12T17:00:00+10:00"],["2027-01-13T10:00:00+10:00","2027-01-13T17:00:00+10:00"],["2027-01-14T10:00:00+10:00","2027-01-14T17:00:00+10:00"],["2027-01-15T10:00:00+10:00","2027-01-15T17:00:00+10:00"],["2027-01-16T10:00:00+10:00","2027-01-16T17:00:00+10:00"],["2027-01-17T10:00:00+10:00","2027-01-17T17:00:00+10:00"],["2027-01-18T10:00:00+10:00","2027-01-18T17:00:00+10:00"],["2027-01-19T10:00:00+10:00","2027-01-19T17:00:00+10:00"],["2027-01-20T10:00:00+10:00","2027-01-20T17:00:00+10:00"]],"detail":"Exhibitions · Brisbane City Council","image":"https://www.trumba.com/i/DgA0Ktipv-XBZrVYIIphxKw4.jpg","feed":true},{"id":"evt_bne_c74ea1ae8f2439","name":"Summer School Holidays at MoB","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["family","arts","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/summer-school-holidays-at-mob/211792287","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T17:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T17:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T17:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T17:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T17:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T17:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T17:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T17:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T17:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T17:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T17:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T17:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T17:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T17:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T17:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T17:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T17:00:00+10:00"],["2027-01-04T10:00:00+10:00","2027-01-04T17:00:00+10:00"],["2027-01-05T10:00:00+10:00","2027-01-05T17:00:00+10:00"],["2027-01-06T10:00:00+10:00","2027-01-06T17:00:00+10:00"],["2027-01-07T10:00:00+10:00","2027-01-07T17:00:00+10:00"],["2027-01-08T10:00:00+10:00","2027-01-08T17:00:00+10:00"],["2027-01-09T10:00:00+10:00","2027-01-09T17:00:00+10:00"],["2027-01-10T10:00:00+10:00","2027-01-10T17:00:00+10:00"],["2027-01-11T10:00:00+10:00","2027-01-11T17:00:00+10:00"],["2027-01-12T10:00:00+10:00","2027-01-12T17:00:00+10:00"],["2027-01-13T10:00:00+10:00","2027-01-13T17:00:00+10:00"],["2027-01-14T10:00:00+10:00","2027-01-14T17:00:00+10:00"],["2027-01-15T10:00:00+10:00","2027-01-15T17:00:00+10:00"],["2027-01-16T10:00:00+10:00","2027-01-16T17:00:00+10:00"],["2027-01-17T10:00:00+10:00","2027-01-17T17:00:00+10:00"],["2027-01-18T10:00:00+10:00","2027-01-18T17:00:00+10:00"],["2027-01-19T10:00:00+10:00","2027-01-19T17:00:00+10:00"],["2027-01-20T10:00:00+10:00","2027-01-20T17:00:00+10:00"]],"detail":"Creative · Brisbane City Council","image":"https://www.trumba.com/i/DgDwCwxzUa-BQSW%2AY3iReVzJ.jpg","feed":true},{"id":"evt_bne_b6ee6881c01f3a","name":"Tape It! Drawing on Museum of Brisbane","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["family","arts","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/tape-it-drawing-on-museum-of-brisbane/215130622","sessions":[["2026-12-18T10:00:00+10:00","2026-12-18T17:00:00+10:00"],["2026-12-19T10:00:00+10:00","2026-12-19T17:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T17:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T17:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T17:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T17:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T17:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T17:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T17:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T17:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T17:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T17:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T17:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T17:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T17:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T17:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T17:00:00+10:00"],["2027-01-04T10:00:00+10:00","2027-01-04T17:00:00+10:00"],["2027-01-05T10:00:00+10:00","2027-01-05T17:00:00+10:00"],["2027-01-06T10:00:00+10:00","2027-01-06T17:00:00+10:00"],["2027-01-07T10:00:00+10:00","2027-01-07T17:00:00+10:00"],["2027-01-08T10:00:00+10:00","2027-01-08T17:00:00+10:00"],["2027-01-09T10:00:00+10:00","2027-01-09T17:00:00+10:00"],["2027-01-10T10:00:00+10:00","2027-01-10T17:00:00+10:00"],["2027-01-11T10:00:00+10:00","2027-01-11T17:00:00+10:00"],["2027-01-12T10:00:00+10:00","2027-01-12T17:00:00+10:00"],["2027-01-13T10:00:00+10:00","2027-01-13T17:00:00+10:00"],["2027-01-14T10:00:00+10:00","2027-01-14T17:00:00+10:00"],["2027-01-15T10:00:00+10:00","2027-01-15T17:00:00+10:00"],["2027-01-16T10:00:00+10:00","2027-01-16T17:00:00+10:00"],["2027-01-17T10:00:00+10:00","2027-01-17T17:00:00+10:00"],["2027-01-18T10:00:00+10:00","2027-01-18T17:00:00+10:00"],["2027-01-19T10:00:00+10:00","2027-01-19T17:00:00+10:00"],["2027-01-20T10:00:00+10:00","2027-01-20T17:00:00+10:00"]],"detail":"Workshops · Brisbane City Council","image":"https://www.trumba.com/i/DgABaRJd%2AVqPT68Kejy2Vho5.jpg","feed":true},{"id":"evt_bne_2c3d0ee15a5da9","name":"Clock Tower Tour","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/clock-tower-tour/194328701","sessions":[["2026-12-18T10:15:00+10:00","2026-12-18T16:45:00+10:00"],["2026-12-19T10:15:00+10:00","2026-12-19T16:45:00+10:00"],["2026-12-20T10:15:00+10:00","2026-12-20T16:45:00+10:00"],["2026-12-21T10:15:00+10:00","2026-12-21T16:45:00+10:00"],["2026-12-22T10:15:00+10:00","2026-12-22T16:45:00+10:00"],["2026-12-23T10:15:00+10:00","2026-12-23T16:45:00+10:00"],["2026-12-24T10:15:00+10:00","2026-12-24T16:45:00+10:00"],["2026-12-25T10:15:00+10:00","2026-12-25T16:45:00+10:00"],["2026-12-26T10:15:00+10:00","2026-12-26T16:45:00+10:00"],["2026-12-27T10:15:00+10:00","2026-12-27T16:45:00+10:00"],["2026-12-28T10:15:00+10:00","2026-12-28T16:45:00+10:00"],["2026-12-29T10:15:00+10:00","2026-12-29T16:45:00+10:00"],["2026-12-30T10:15:00+10:00","2026-12-30T16:45:00+10:00"],["2026-12-31T10:15:00+10:00","2026-12-31T16:45:00+10:00"]],"detail":"Tours · Brisbane City Council","image":"https://www.trumba.com/i/DgAgRyQ1NZd-GXL3xyckhMbw.jpg","feed":true},{"id":"evt_bne_1185408e023629","name":"Basketball skills and drills","city":"Brisbane","venue":"Gregory Park, Milton","lat":-27.4667461,"lng":152.999611,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/basketball-skills-and-drills/215619029","sessions":[["2026-12-18T15:30:00+10:00","2026-12-18T17:00:00+10:00"],["2027-01-15T15:30:00+10:00","2027-01-15T17:00:00+10:00"]],"detail":"Move Well Brisbane · Brisbane City Council","image":"https://www.trumba.com/i/DgDivKI%2Avj4lfXoDoOEzRt3K.jpg","feed":true},{"id":"evt_bne_672a9baa2f591e","name":"Basketball skills and drills","city":"Brisbane","venue":"D. J. Sherrington Park, Inala","lat":-27.597304,"lng":152.986507,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/basketball-skills-and-drills/215619019","sessions":[["2026-12-18T15:30:00+10:00","2026-12-18T17:00:00+10:00"],["2027-01-15T15:30:00+10:00","2027-01-15T17:00:00+10:00"]],"detail":"Move Well Brisbane · Brisbane City Council","image":"https://www.trumba.com/i/DgDivKI%2Avj4lfXoDoOEzRt3K.jpg","feed":true},{"id":"evt_bne_6aa23f5cab92dc","name":"Kids sports","city":"Brisbane","venue":"Wakerley Park, Wakerley","lat":-27.486054,"lng":153.151319,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/kids-sports/204715139","sessions":[["2026-12-18T16:00:00+10:00","2026-12-18T17:00:00+10:00"]],"detail":"Move Well Brisbane · Brisbane City Council","image":"https://www.trumba.com/i/DgBeGMyK9mq6DPBCSAzvq9OY.jpeg","feed":true},{"id":"evt_bne_c3a8a2e32fe9d9","name":"First 5 Forever children's storytime","city":"Brisbane","venue":"Sunnybank Hills Library","lat":-27.610538,"lng":153.054901,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/first-5-forever-children-s-storytime/208141868","sessions":[["2026-12-19T09:30:00+10:00","2026-12-19T10:00:00+10:00"],["2027-01-02T09:30:00+10:00","2027-01-02T10:00:00+10:00"],["2027-01-09T09:30:00+10:00","2027-01-09T10:00:00+10:00"],["2027-01-16T09:30:00+10:00","2027-01-16T10:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgAeK58VORzieOsVpRdbIQ%2AC.jpg","feed":true},{"id":"evt_bne_1a5503120e7968","name":"MoB Kids: Little Hoots","city":"Brisbane","venue":"Museum of Brisbane, Brisbane City","lat":-27.46858383426004,"lng":153.02380447790864,"price":"$5","tags":["family","arts"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/mob-kids-little-hoots/214983457","sessions":[["2026-12-19T10:00:00+10:00","2026-12-19T13:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T13:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T13:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T13:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T13:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T13:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T13:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T13:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T13:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T13:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T13:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T13:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T13:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T13:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T13:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T13:00:00+10:00"]],"detail":"Workshops · Brisbane City Council","image":"https://www.trumba.com/i/DgABxSnJQ2RVwxyrYl45lRBp.jpg","feed":true},{"id":"evt_bne_4627b6319edc62","name":"Story Seekers","city":"Brisbane","venue":"Brisbane Powerhouse, New Farm","lat":-27.468637,"lng":153.053887,"price":"Adults - $39.99; Children 12yrs and under - $29.99","tags":["family"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/story-seekers/215194352","sessions":[["2026-12-19T10:00:00+10:00","2026-12-19T16:00:00+10:00"],["2026-12-20T10:00:00+10:00","2026-12-20T16:00:00+10:00"],["2026-12-21T10:00:00+10:00","2026-12-21T16:00:00+10:00"],["2026-12-22T10:00:00+10:00","2026-12-22T16:00:00+10:00"],["2026-12-23T10:00:00+10:00","2026-12-23T16:00:00+10:00"],["2026-12-24T10:00:00+10:00","2026-12-24T16:00:00+10:00"],["2026-12-25T10:00:00+10:00","2026-12-25T16:00:00+10:00"],["2026-12-26T10:00:00+10:00","2026-12-26T16:00:00+10:00"],["2026-12-27T10:00:00+10:00","2026-12-27T16:00:00+10:00"],["2026-12-28T10:00:00+10:00","2026-12-28T16:00:00+10:00"],["2026-12-29T10:00:00+10:00","2026-12-29T16:00:00+10:00"],["2026-12-30T10:00:00+10:00","2026-12-30T16:00:00+10:00"],["2026-12-31T10:00:00+10:00","2026-12-31T16:00:00+10:00"],["2027-01-01T10:00:00+10:00","2027-01-01T16:00:00+10:00"],["2027-01-02T10:00:00+10:00","2027-01-02T16:00:00+10:00"],["2027-01-03T10:00:00+10:00","2027-01-03T16:00:00+10:00"],["2027-01-04T10:00:00+10:00","2027-01-04T16:00:00+10:00"],["2027-01-05T10:00:00+10:00","2027-01-05T16:00:00+10:00"],["2027-01-06T10:00:00+10:00","2027-01-06T16:00:00+10:00"],["2027-01-07T10:00:00+10:00","2027-01-07T16:00:00+10:00"],["2027-01-08T10:00:00+10:00","2027-01-08T16:00:00+10:00"],["2027-01-09T10:00:00+10:00","2027-01-09T16:00:00+10:00"],["2027-01-10T10:00:00+10:00","2027-01-10T16:00:00+10:00"],["2027-01-11T10:00:00+10:00","2027-01-11T16:00:00+10:00"],["2027-01-12T10:00:00+10:00","2027-01-12T16:00:00+10:00"],["2027-01-13T10:00:00+10:00","2027-01-13T16:00:00+10:00"],["2027-01-14T10:00:00+10:00","2027-01-14T16:00:00+10:00"],["2027-01-15T10:00:00+10:00","2027-01-15T16:00:00+10:00"],["2027-01-16T10:00:00+10:00","2027-01-16T16:00:00+10:00"],["2027-01-17T10:00:00+10:00","2027-01-17T16:00:00+10:00"],["2027-01-18T10:00:00+10:00","2027-01-18T16:00:00+10:00"],["2027-01-19T10:00:00+10:00","2027-01-19T16:00:00+10:00"],["2027-01-20T10:00:00+10:00","2027-01-20T16:00:00+10:00"]],"detail":"Workshops · Brisbane City Council","image":"https://www.trumba.com/i/DgDcj8e4Qlr9E9Vw5kd3qGwq.jpg","feed":true},{"id":"evt_bne_c5c5ce6a85f1fe","name":"Perfect Little Planet","city":"Brisbane","venue":"Sir Thomas Brisbane Planetarium, Mt Coot-tha","lat":-27.475688,"lng":152.976946,"price":"Adult $11, Child (3-14 yrs) $11","tags":["family"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/perfect-little-planet/214977508","sessions":[["2026-12-19T10:15:00+10:00","2026-12-19T10:50:00+10:00"],["2026-12-19T13:00:00+10:00","2026-12-19T13:35:00+10:00"],["2026-12-20T10:15:00+10:00","2026-12-20T10:50:00+10:00"],["2026-12-20T13:00:00+10:00","2026-12-20T13:35:00+10:00"],["2026-12-21T10:15:00+10:00","2026-12-21T10:50:00+10:00"],["2026-12-21T13:00:00+10:00","2026-12-21T13:35:00+10:00"],["2026-12-22T10:15:00+10:00","2026-12-22T10:50:00+10:00"],["2026-12-22T13:00:00+10:00","2026-12-22T13:35:00+10:00"],["2026-12-23T10:15:00+10:00","2026-12-23T10:50:00+10:00"],["2026-12-23T13:00:00+10:00","2026-12-23T13:35:00+10:00"],["2026-12-24T10:15:00+10:00","2026-12-24T10:50:00+10:00"],["2026-12-24T13:00:00+10:00","2026-12-24T13:35:00+10:00"],["2026-12-29T10:15:00+10:00","2026-12-29T10:50:00+10:00"],["2026-12-29T13:00:00+10:00","2026-12-29T13:35:00+10:00"],["2026-12-30T10:15:00+10:00","2026-12-30T10:50:00+10:00"],["2026-12-30T13:00:00+10:00","2026-12-30T13:35:00+10:00"],["2026-12-31T10:15:00+10:00","2026-12-31T10:50:00+10:00"],["2026-12-31T13:00:00+10:00","2026-12-31T13:35:00+10:00"],["2027-01-02T10:15:00+10:00","2027-01-02T10:50:00+10:00"],["2027-01-02T13:00:00+10:00","2027-01-02T13:35:00+10:00"],["2027-01-03T10:15:00+10:00","2027-01-03T10:50:00+10:00"],["2027-01-03T13:00:00+10:00","2027-01-03T13:35:00+10:00"],["2027-01-04T10:15:00+10:00","2027-01-04T10:50:00+10:00"],["2027-01-04T13:00:00+10:00","2027-01-04T13:35:00+10:00"],["2027-01-05T10:15:00+10:00","2027-01-05T10:50:00+10:00"],["2027-01-05T13:00:00+10:00","2027-01-05T13:35:00+10:00"],["2027-01-06T10:15:00+10:00","2027-01-06T10:50:00+10:00"],["2027-01-06T13:00:00+10:00","2027-01-06T13:35:00+10:00"],["2027-01-07T10:15:00+10:00","2027-01-07T10:50:00+10:00"],["2027-01-07T13:00:00+10:00","2027-01-07T13:35:00+10:00"],["2027-01-08T10:15:00+10:00","2027-01-08T10:50:00+10:00"],["2027-01-08T13:00:00+10:00","2027-01-08T13:35:00+10:00"],["2027-01-09T10:15:00+10:00","2027-01-09T10:50:00+10:00"],["2027-01-09T13:00:00+10:00","2027-01-09T13:35:00+10:00"],["2027-01-10T10:15:00+10:00","2027-01-10T10:50:00+10:00"],["2027-01-10T13:00:00+10:00","2027-01-10T13:35:00+10:00"],["2027-01-11T10:15:00+10:00","2027-01-11T10:50:00+10:00"],["2027-01-11T13:00:00+10:00","2027-01-11T13:35:00+10:00"],["2027-01-12T10:15:00+10:00","2027-01-12T10:50:00+10:00"],["2027-01-12T13:00:00+10:00","2027-01-12T13:35:00+10:00"],["2027-01-13T10:15:00+10:00","2027-01-13T10:50:00+10:00"],["2027-01-13T13:00:00+10:00","2027-01-13T13:35:00+10:00"],["2027-01-14T10:15:00+10:00","2027-01-14T10:50:00+10:00"],["2027-01-14T13:00:00+10:00","2027-01-14T13:35:00+10:00"],["2027-01-15T10:15:00+10:00","2027-01-15T10:50:00+10:00"],["2027-01-15T13:00:00+10:00","2027-01-15T13:35:00+10:00"],["2027-01-16T10:15:00+10:00","2027-01-16T10:50:00+10:00"],["2027-01-16T13:00:00+10:00","2027-01-16T13:35:00+10:00"],["2027-01-17T10:15:00+10:00","2027-01-17T10:50:00+10:00"],["2027-01-17T13:00:00+10:00","2027-01-17T13:35:00+10:00"],["2027-01-18T10:15:00+10:00","2027-01-18T10:50:00+10:00"],["2027-01-18T13:00:00+10:00","2027-01-18T13:35:00+10:00"],["2027-01-19T10:15:00+10:00","2027-01-19T10:50:00+10:00"],["2027-01-19T13:00:00+10:00","2027-01-19T13:35:00+10:00"],["2027-01-20T10:15:00+10:00","2027-01-20T10:50:00+10:00"],["2027-01-20T13:00:00+10:00","2027-01-20T13:35:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgAGZndlEFqEToyVnBa%2ArY6C.jpg","feed":true},{"id":"evt_bne_757d1bb922e013","name":"Learn to skate workshop","city":"Brisbane","venue":"Murarrie Recreation Ground, Murarrie","lat":-27.468245,"lng":153.104354,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/learn-to-skate-workshop/215503148","sessions":[["2026-12-19T11:00:00+10:00","2026-12-19T12:30:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgD-De6yVjDhCtgIB2HZUE3L.jpg","feed":true},{"id":"evt_bne_9ec4acb171b213","name":"Tycho Goes to Mars","city":"Brisbane","venue":"Sir Thomas Brisbane Planetarium, Mt Coot-tha","lat":-27.475688,"lng":152.976946,"price":"Adult $11, Child (3-14 yrs) $11","tags":["family"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/tycho-goes-to-mars/214977522","sessions":[["2026-12-19T11:00:00+10:00","2026-12-19T11:35:00+10:00"],["2026-12-20T11:00:00+10:00","2026-12-20T11:35:00+10:00"],["2026-12-22T11:00:00+10:00","2026-12-22T11:35:00+10:00"],["2026-12-23T11:00:00+10:00","2026-12-23T11:35:00+10:00"],["2026-12-24T11:00:00+10:00","2026-12-24T11:35:00+10:00"],["2026-12-29T11:00:00+10:00","2026-12-29T11:35:00+10:00"],["2026-12-30T11:00:00+10:00","2026-12-30T11:35:00+10:00"],["2026-12-31T11:00:00+10:00","2026-12-31T11:35:00+10:00"],["2027-01-02T11:00:00+10:00","2027-01-02T11:35:00+10:00"],["2027-01-03T11:00:00+10:00","2027-01-03T11:35:00+10:00"],["2027-01-04T11:00:00+10:00","2027-01-04T11:35:00+10:00"],["2027-01-09T11:00:00+10:00","2027-01-09T11:35:00+10:00"],["2027-01-10T11:00:00+10:00","2027-01-10T11:35:00+10:00"],["2027-01-16T11:00:00+10:00","2027-01-16T11:35:00+10:00"],["2027-01-17T11:00:00+10:00","2027-01-17T11:35:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgDJsAAgbzhw0buWBOHGiulp.jpeg","feed":true},{"id":"evt_bne_0800eb73de40be","name":"BOOKED OUT: STEAM ahead on the Intelino school holiday train","city":"Brisbane","venue":"Brisbane Square Library","lat":-27.470823,"lng":153.022702,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/booked-out-steam-ahead-on-the-intelino-school-holiday-train/209943796","sessions":[["2026-12-19T14:00:00+10:00","2026-12-19T15:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgAOLKZDyzyUmH0QLYHPWeH2.jpg","feed":true},{"id":"evt_bne_158a5b0e10a76e","name":"Pink Floyd's The Dark Side of the Moon","city":"Brisbane","venue":"Sir Thomas Brisbane Planetarium, Mt Coot-tha","lat":-27.475688,"lng":152.976946,"price":"Adult $17.50, Concession $13.50","tags":["music"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/pink-floyd-s-the-dark-side-of-the-moon/214977690","sessions":[["2026-12-19T15:00:00+10:00","2026-12-19T15:45:00+10:00"],["2026-12-21T15:00:00+10:00","2026-12-21T15:45:00+10:00"],["2026-12-23T15:00:00+10:00","2026-12-23T15:45:00+10:00"],["2026-12-30T15:00:00+10:00","2026-12-30T15:45:00+10:00"],["2027-01-02T15:00:00+10:00","2027-01-02T15:45:00+10:00"],["2027-01-04T15:00:00+10:00","2027-01-04T15:45:00+10:00"],["2027-01-06T15:00:00+10:00","2027-01-06T15:45:00+10:00"],["2027-01-09T15:00:00+10:00","2027-01-09T15:45:00+10:00"],["2027-01-11T15:00:00+10:00","2027-01-11T15:45:00+10:00"],["2027-01-13T15:00:00+10:00","2027-01-13T15:45:00+10:00"],["2027-01-16T15:00:00+10:00","2027-01-16T15:45:00+10:00"],["2027-01-18T15:00:00+10:00","2027-01-18T15:45:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgB1I4o844QyjovAM8jBVsrH.jpg","feed":true},{"id":"evt_bne_bbf33e802b0e3d","name":"Northey Street Organic Farmers Market","city":"Brisbane","venue":"Northey Street City Farm","lat":-27.442576,"lng":153.027955,"price":"Free","tags":["festivals","food","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/northey-street-organic-farmers-market/179460290","sessions":[["2026-12-20T06:00:00+10:00","2026-12-20T11:00:00+10:00"],["2026-12-27T06:00:00+10:00","2026-12-27T11:00:00+10:00"],["2027-01-03T06:00:00+10:00","2027-01-03T11:00:00+10:00"],["2027-01-10T06:00:00+10:00","2027-01-10T11:00:00+10:00"],["2027-01-17T06:00:00+10:00","2027-01-17T11:00:00+10:00"]],"detail":"Markets · Brisbane City Council","image":"https://www.trumba.com/i/DgDNOAC9DtD-aKARZHSHxPJ1.jpg","feed":true},{"id":"evt_bne_17b683223b63c1","name":"Calamvale Community Market","city":"Brisbane","venue":"Calamvale District Park, Calamvale","lat":-27.62119061,"lng":153.0391036,"price":"Free","tags":["festivals","family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/calamvale-community-market/192684473","sessions":[["2026-12-20T08:00:00+10:00","2026-12-20T13:00:00+10:00"],["2027-01-17T08:00:00+10:00","2027-01-17T13:00:00+10:00"]],"detail":"Markets · Brisbane City Council","image":"https://www.trumba.com/i/DgCOcJRr73Y75KtSZr9vwoUN.jpg","feed":true},{"id":"evt_bne_00aeab3031a2bc","name":"Junior parkrun","city":"Brisbane","venue":"Des Connor Park, Ashgrove","lat":-27.44224870971469,"lng":152.9818769373253,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/junior-parkrun/214104775","sessions":[["2026-12-20T08:00:00+10:00","2026-12-20T09:00:00+10:00"],["2026-12-27T08:00:00+10:00","2026-12-27T09:00:00+10:00"],["2027-01-03T08:00:00+10:00","2027-01-03T09:00:00+10:00"],["2027-01-10T08:00:00+10:00","2027-01-10T09:00:00+10:00"],["2027-01-17T08:00:00+10:00","2027-01-17T09:00:00+10:00"]],"detail":"Move Well Brisbane · Brisbane City Council","image":"https://www.trumba.com/i/DgC-jYZ04LUqGmIDxIYUVtJX.jpg","feed":true},{"id":"evt_bne_421a5465727556","name":"Riverside at the Gardens Market","city":"Brisbane","venue":"City Botanic Gardens, Brisbane City","lat":-27.473798,"lng":153.029947,"price":"Free","tags":["festivals","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/riverside-at-the-gardens-market/201096855","sessions":[["2026-12-20T08:00:00+10:00","2026-12-20T15:00:00+10:00"],["2026-12-27T08:00:00+10:00","2026-12-27T15:00:00+10:00"],["2027-01-03T08:00:00+10:00","2027-01-03T15:00:00+10:00"],["2027-01-10T08:00:00+10:00","2027-01-10T15:00:00+10:00"],["2027-01-17T08:00:00+10:00","2027-01-17T15:00:00+10:00"]],"detail":"Markets · Brisbane City Council","image":"https://www.trumba.com/i/DgDjhLiyn8ZPqiWVr9H2%2AeiN.jpg","feed":true},{"id":"evt_bne_e5b5c0401ace70","name":"First 5 Forever children's storytime","city":"Brisbane","venue":"Garden City Library","lat":-27.562566,"lng":153.079953,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/first-5-forever-children-s-storytime/206978111","sessions":[["2026-12-20T10:30:00+10:00","2026-12-20T11:00:00+10:00"],["2027-01-03T10:30:00+10:00","2027-01-03T11:00:00+10:00"],["2027-01-10T10:30:00+10:00","2027-01-10T11:00:00+10:00"],["2027-01-17T10:30:00+10:00","2027-01-17T11:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgAeK58VORzieOsVpRdbIQ%2AC.jpg","feed":true},{"id":"evt_bne_e023ecee231bdd","name":"Learn to skate workshop","city":"Brisbane","venue":"Ed Devenport Rotary Park, Lota","lat":-27.469451,"lng":153.189602,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/learn-to-skate-workshop/215503250","sessions":[["2026-12-20T11:00:00+10:00","2026-12-20T12:30:00+10:00"],["2027-01-15T11:00:00+10:00","2027-01-15T12:30:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgD-De6yVjDhCtgIB2HZUE3L.jpg","feed":true},{"id":"evt_bne_b22b5916cdd737","name":"STEAM Sundays","city":"Brisbane","venue":"Indooroopilly Library","lat":-27.501145,"lng":152.97201,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/steam-sundays/208136050","sessions":[["2026-12-20T11:00:00+10:00","2026-12-20T12:00:00+10:00"],["2027-01-03T11:00:00+10:00","2027-01-03T12:00:00+10:00"],["2027-01-10T11:00:00+10:00","2027-01-10T12:00:00+10:00"],["2027-01-17T11:00:00+10:00","2027-01-17T12:00:00+10:00"]],"detail":"Library event · Brisbane City Council","image":"https://www.trumba.com/i/DgDYsqZkqBcn00cxLZiUNZsf.jpg","feed":true},{"id":"evt_bne_cb0e5ade1cf10d","name":"TabletopFX Live Reveal — Evernight Realms","city":"Brisbane","venue":"Seven Hills Hub","lat":-27.4774835,"lng":153.0735009,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/tabletopfx-live-reveal-evernight-realms/213867084","sessions":[["2026-12-20T18:30:00+10:00","2026-12-20T22:00:00+10:00"]],"detail":"Family events · Brisbane City Council","image":"https://www.trumba.com/i/DgCT0teZY9kz3gsEY4EtrfvW.jpg","feed":true},{"id":"evt_bne_421bb97a7c5386","name":"Exercise Classes for Ladies of All Age Groups \u0026 Fitness Levels","city":"Brisbane","venue":"Wynnum Community Centre, Wynnum","lat":-27.4442232,"lng":153.1701628,"price":"$15 cash","tags":["family"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/exercise-classes-for-ladies-of-all-age-groups-fitness-levels/196770030","sessions":[["2026-12-21T08:15:00+10:00","2026-12-21T09:00:00+10:00"],["2026-12-21T17:45:00+10:00","2026-12-21T18:30:00+10:00"],["2026-12-22T08:15:00+10:00","2026-12-22T09:00:00+10:00"],["2026-12-23T17:45:00+10:00","2026-12-23T18:30:00+10:00"],["2026-12-30T17:45:00+10:00","2026-12-30T18:30:00+10:00"],["2027-01-06T17:45:00+10:00","2027-01-06T18:30:00+10:00"],["2027-01-13T17:45:00+10:00","2027-01-13T18:30:00+10:00"]],"detail":"Fitness \u0026 well-being · Brisbane City Council","image":"https://www.trumba.com/i/DgB2B5YoOng8pop0g8KuwguB.jpg","feed":true},{"id":"evt_bne_fc46a127855c4c","name":"Children’s storytime in the park - 7th Brigade Park, Chermside","city":"Brisbane","venue":"7th Brigade Park, Chermside","lat":-27.3778988,"lng":153.0337489,"price":"Free","tags":["family","free"],"untimed":false,"url":"https://www.brisbane.qld.gov.au/events/children-s-storytime-in-the-park-7th-brigade-park-chermside/200538361","sessions":[["2026-12-21T09:30:00+10:00","2026-12-21T10:00:00+10:00"],["2026-12-21T10:30:00+10:00","2026-12-21T11:00:00+10:00"],["2027-01-04T09:30:00+10:00","2027-01-04T10:00:00+10:00"],["2027-01-04T10:30:00+10:00","2027-01-04T11:00:00+10:00"],["2027-01-18T09:30:00+10:00","2027-01-18T10:00:00+10:00"],["2027-01-18T10:30:00+10:00","2027-01-18T11:00:00+10:00"]],"detail":"Local event · Brisbane City Council","image":"https://www.trumba.com/i/DgAVzxUJKOnIiA8RbMzjLr3p.jpg","feed":true}]}</script>
+  <h2>What’s On Near Me</h2>
+  <form id="localArea" class="local-area">
+    <div class="local-place">
+      <label for="localInput">Starting area</label>
+      <div class="local-entry">
+        <input id="localInput" type="search" list="localSuggestions" autocomplete="off" required placeholder="City, suburb or postcode">
+        <datalist id="localSuggestions"></datalist>
+        <button type="submit">Go</button>
       </div>
     </div>
-
-    <div class="card" data-slot="sydneyfestival" data-ends="2026-08-23T17:00:00+10:00">
-      <div class="sport">Festival &nbsp;<span class="badge aus">Two For One</span> <span class="badge soon"><span class="cd" data-until="2026-08-22"></span></span></div>
-      <div class="faces promo-art"><img src="https://dogloversfestival.com.au/sydney/wp-content/uploads/sites/2/2025/02/54115061451_00cbb9bf50_k.jpg" alt="Sydney Dog Lovers Festival official photograph" onerror="imgFail(this,'DC')"></div>
-      <div class="inner">
-        <div class="fight hd">Dog &amp; Cat Lovers Festivals<small>Hundreds of animals, breed showcases, adoption zones, demonstrations and food trucks</small></div>
-        <div class="when">Sat 22 – Sun 23 Aug · <span class="t">9:30am–5pm</span></div>
-        <div class="meta">Sydney Showground · Olympic Park · adult $44, children 12 and under free</div>
-        <div class="btns"><a class="btn red" href="https://dogloversfestival.com.au/sydney">Tickets</a><button class="btn ghost" onclick="openCard('syd_pet_festivals')">Details</button><button class="btn ghost" onclick="addCal('syd_pet_festivals')">+ Calendar</button></div>
-      </div>
-    </div>
+    <button id="localGps" type="button">◎ Use current location</button>
+    <label>Within<select id="localRadius"><option value="5">5 km</option><option value="15">15 km</option><option selected value="40">40 km</option><option value="100">100 km</option></select></label>
+    <label>Sort by<select id="localSort"><option value="picks">Top picks</option><option value="next">Soonest</option><option value="near">Closest</option></select></label>
+  </form>
+  <div id="localMessage" role="status"></div>
+  <div id="localShortcuts" class="local-shortcuts" aria-label="Quick locations"></div>
+  <div class="local-dates" aria-label="When">
+    <button data-period="all" aria-pressed="true">All dates</button>
+    <button data-period="today" aria-pressed="false">Today</button>
+    <button data-period="weekend" aria-pressed="false">This weekend</button>
+    <button data-period="soon" aria-pressed="false">Next 30 days</button>
   </div>
-
-  <div class="sydney-note">
-    <div><b>Weekend first</b><span>The immediate choices stay at the top and disappear automatically after they finish.</span></div>
-    <div><b>Book ahead</b><span>Large festivals appear early enough to organise tickets, transport and friends.</span></div>
-    <div><b>Free is labelled</b><span>Free public events are clearly separated from ticketed experiences.</span></div>
+  <div class="local-types" aria-label="Event type">
+    <button data-sydney-filter="all" aria-pressed="true">All events</button>
+    <button data-sydney-filter="christmas" aria-pressed="false">Christmas</button>
+    <button data-sydney-filter="nye" aria-pressed="false">New Year’s Eve &amp; fireworks</button>
+    <button data-sydney-filter="festivals" aria-pressed="false">Festivals &amp; markets</button>
+    <button data-sydney-filter="family" aria-pressed="false">Family &amp; kids</button>
+    <button data-sydney-filter="food" aria-pressed="false">Food &amp; wine</button>
+    <button data-sydney-filter="music" aria-pressed="false">Music &amp; shows</button>
+    <button data-sydney-filter="arts" aria-pressed="false">Arts</button>
+    <button id="localFree" aria-pressed="false">Free entry</button>
   </div>
-
-  <h2>What's Coming Up</h2>
-  <div class="sydney-filters" aria-label="Filter Sydney events">
-    <button type="button" class="active" aria-pressed="true" data-sydney-filter="all" onclick="filterSydney('all')">All</button>
-    <button type="button" aria-pressed="false" data-sydney-filter="weekend" onclick="filterSydney('weekend')">This Weekend</button>
-    <button type="button" aria-pressed="false" data-sydney-filter="food" onclick="filterSydney('food')">Food &amp; Drink</button>
-    <button type="button" aria-pressed="false" data-sydney-filter="festival" onclick="filterSydney('festival')">Festivals</button>
-    <button type="button" aria-pressed="false" data-sydney-filter="free" onclick="filterSydney('free')">Free</button>
-    <button type="button" aria-pressed="false" data-sydney-filter="family" onclick="filterSydney('family')">Family</button>
+  <div class="local-bar"><strong id="localSummary" aria-live="polite"></strong><button id="localReset">Clear filters</button></div>
+  <div id="localGrid"></div>
+  <button id="localMore" hidden>Show more events</button>
+  <div class="local-source">
+    <a id="localExplore" target="_blank" rel="noopener noreferrer">Explore more events ↗</a>
+    <p>Times are local to each venue. Distances are approximate, in a straight line. Check the organiser’s page for changes, ticket availability and access before travelling.</p>
+    <p id="localChecked"></p>
+    <p>Your starting area also applies to Food &amp; Drinks. Australian suburb centres adapted from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
   </div>
-  <table id="sydneyEvents">
-    <thead><tr><th>Date</th><th>Type</th><th>Event</th><th>Where</th><th>Details</th></tr></thead>
-    <tbody>
-      <tr class="big" data-sport="sydneyfood" data-ends="2026-08-23T17:00:00+10:00" data-card="syd_little_food" data-syd-cat="weekend food">
-        <td class="d">21–23 Aug<small>Fri–Sun</small></td><td><span class="sporttag c">Food</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://carriageworks.com.au/wp-content/uploads/WebTilewinterlfm.png" alt="The Little Food Market artwork" onerror="imgFail(this,'LF')"></span><span class="ev">The Little Food Market</span> <span class="badge ppv">This Weekend</span><br><span class="sub">180+ producers, tastings, live cooking and street food · tickets from $15</span></td>
-        <td>Carriageworks<br><span class="sub">Eveleigh</span></td><td><a class="mini buy" href="https://thelittlefoodmarket.com/sydney/tickets">Tickets</a><button class="mini" onclick="openCard('syd_little_food')">Details</button><button class="mini" onclick="addCal('syd_little_food')">+ Cal</button></td>
-      </tr>
-      <tr class="big" data-sport="sydneyfestival" data-ends="2026-08-23T17:00:00+10:00" data-card="syd_pet_festivals" data-syd-cat="weekend festival family">
-        <td class="d">22–23 Aug<small>9:30am–5pm</small></td><td><span class="sporttag c">Festival</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://dogloversfestival.com.au/sydney/wp-content/uploads/sites/2/2025/02/54115061451_00cbb9bf50_k.jpg" alt="Dog Lovers Festival photograph" onerror="imgFail(this,'DC')"></span><span class="ev">Dog &amp; Cat Lovers Festivals</span> <span class="badge aus">Family</span><br><span class="sub">One ticket covers both festivals · adult $44 · children 12 and under free</span></td>
-        <td>Sydney Showground<br><span class="sub">Olympic Park</span></td><td><a class="mini buy" href="https://dogloversfestival.com.au/sydney">Tickets</a><button class="mini" onclick="openCard('syd_pet_festivals')">Details</button><button class="mini" onclick="addCal('syd_pet_festivals')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyfood" data-ends="2026-08-23T15:30:00+10:00" data-card="syd_taste_house" data-syd-cat="weekend food">
-        <td class="d">Sun 23 Aug<small>11:30am–3:30pm</small></td><td><span class="sporttag c">Food</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://www.sydneyoperahouse.com/sites/default/files/collaborodam_assets/TOTH23-Website-1600x900.jpg" alt="Taste of the House official photograph" onerror="imgFail(this,'TH')"></span><span class="ev">Taste of the House</span> <span class="badge ppv">Limited</span><br><span class="sub">A guided food journey through Opera Bar, Midden, backstage spaces and Bennelong · $395 · 18+</span></td>
-        <td>Sydney Opera House<br><span class="sub">Bennelong Point</span></td><td><a class="mini buy" href="https://www.sydneyoperahouse.com/tours/taste-of-the-house">Book</a><button class="mini" onclick="openCard('syd_taste_house')">Details</button><button class="mini" onclick="addCal('syd_taste_house')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneysport" data-ends="2026-08-30T14:00:00+10:00" data-card="syd_marathon" data-syd-cat="festival family">
-        <td class="d">Sun 30 Aug<small>Start time TBC</small></td><td><span class="sporttag n">Major</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://static.wixstatic.com/media/59d65a_3c5f7cd6bec04a67b8f863e7d69eff62%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/59d65a_3c5f7cd6bec04a67b8f863e7d69eff62%7Emv2.jpg" alt="TCS Sydney Marathon official artwork" onerror="imgFail(this,'SM')"></span><span class="ev">TCS Sydney Marathon</span> <span class="badge aus">World Major</span><br><span class="sub">Cheer from the course as runners cross the Harbour Bridge and finish at the Opera House</span></td>
-        <td>North Sydney →<br><span class="sub">Opera House</span></td><td><a class="mini buy" href="https://www.tcssydneymarathon.com/marathon">Official Info</a><button class="mini" onclick="openCard('syd_marathon')">Details</button></td>
-      </tr>
-      <tr data-sport="sydneyfestival" data-ends="2026-10-11T23:59:00+11:00" data-card="syd_fringe" data-syd-cat="festival">
-        <td class="d">2 Sep–11 Oct<small>Six weeks</small></td><td><span class="sporttag c">Festival</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://sydneyfringe.com/wp-content/uploads/2020/06/Facebook-Share-1200x630_V1.gif" alt="Sydney Fringe official artwork" onerror="imgFail(this,'SF')"></span><span class="ev">Sydney Fringe Festival</span> <span class="badge ppv">Program Live</span><br><span class="sub">Independent theatre, comedy, cabaret, music, circus, drag and immersive work across the city</span></td>
-        <td>Multiple venues<br><span class="sub">Sydney-wide</span></td><td><a class="mini buy" href="https://sydneyfringe.com/">Browse Program</a><button class="mini" onclick="openCard('syd_fringe')">Details</button><button class="mini" onclick="addCal('syd_fringe')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyarts" data-ends="2026-09-06T17:00:00+10:00" data-card="syd_contemporary" data-syd-cat="festival">
-        <td class="d">3–6 Sep<small>Thu–Sun</small></td><td><span class="sporttag b">Art</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://sydneycontemporary.com.au/2015/wp-content/uploads/2026/05/2013-2.png" alt="Sydney Contemporary official artwork" onerror="imgFail(this,'SC')"></span><span class="ev">Sydney Contemporary</span> <span class="badge ppv">10th Edition</span><br><span class="sub">100+ galleries and more than 500 artists, installations, performances and talks · from $30</span></td>
-        <td>Carriageworks<br><span class="sub">Eveleigh</span></td><td><a class="mini buy" href="https://sydneycontemporary.com.au/visit/">Tickets</a><button class="mini" onclick="openCard('syd_contemporary')">Details</button><button class="mini" onclick="addCal('syd_contemporary')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneysport" data-ends="2026-09-05T21:00:00+10:00" data-card="syd_wtac" data-syd-cat="festival family">
-        <td class="d">4–5 Sep<small>Fri–Sat</small></td><td><span class="sporttag m">Motorsport</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://static.wixstatic.com/media/66e0e9_83f8ab42fbe54c03a68516363883aa40~mv2.png/v1/fill/w_1920,h_1080,al_c/66e0e9_83f8ab42fbe54c03a68516363883aa40~mv2.png" alt="World Time Attack Challenge official artwork" onerror="imgFail(this,'WT')"></span><span class="ev">World Time Attack Challenge</span> <span class="badge ppv">On Sale</span><br><span class="sub">Time attack, drifting, demonstrations, Flying 500, show-and-shine and Mayhem After Dark</span></td>
-        <td>Sydney Motorsport Park<br><span class="sub">Eastern Creek</span></td><td><a class="mini buy" href="https://www.worldtimeattack.com/">Tickets</a><button class="mini" onclick="openCard('syd_wtac')">Details</button><button class="mini" onclick="addCal('syd_wtac')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyarts" data-ends="2026-11-02T18:00:00+11:00" data-card="syd_sculpture" data-syd-cat="festival free family">
-        <td class="d">16 Oct–2 Nov<small>Daily</small></td><td><span class="sporttag b">Art</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://www.nsw.gov.au/sites/default/files/styles/_medium/public/atdw/880ec67e055490755313ce88849fa986.jpeg?itok=paLrlMkd" alt="Sculpture by the Sea official event photograph" onerror="imgFail(this,'SS')"></span><span class="ev">Sculpture by the Sea, Bondi</span> <span class="badge home">Free</span><br><span class="sub">Around 100 sculptures transform the two-kilometre Bondi-to-Tamarama coastal walk</span></td>
-        <td>Bondi to Tamarama<br><span class="sub">Coastal walk</span></td><td><a class="mini buy" href="https://sculpturebythesea.com/">Official Info</a><button class="mini" onclick="openCard('syd_sculpture')">Details</button><button class="mini" onclick="addCal('syd_sculpture')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyfood" data-ends="2026-11-22T17:00:00+11:00" data-card="syd_good_food_xmas" data-syd-cat="food festival family">
-        <td class="d">20–22 Nov<small>Fri–Sun</small></td><td><span class="sporttag c">Food</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://goodfoodshow.com.au/wp-content/uploads/2026/03/Untitled-design-33.jpg" alt="Good Food and Wine Show official artwork" onerror="imgFail(this,'GF')"></span><span class="ev">Good Food &amp; Wine Show: Christmas Edition</span> <span class="badge ppv">New Edition</span><br><span class="sub">200+ producers plus the first live Great Australian Bake Off experience</span></td>
-        <td>ICC Sydney<br><span class="sub">Darling Harbour</span></td><td><a class="mini buy" href="https://goodfoodshow.com.au/sydney-christmas-edition/">Official Info</a><button class="mini" onclick="openCard('syd_good_food_xmas')">Details</button><button class="mini" onclick="addCal('syd_good_food_xmas')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyfestival" data-ends="2027-02-14T21:00:00+11:00" data-card="syd_mardi_fair" data-syd-cat="festival free family">
-        <td class="d">Sun 14 Feb<small>10am–9pm</small></td><td><span class="sporttag c">Festival</span></td>
-        <td><span class="thumbs media-art"><span class="av" aria-hidden="true">MG</span></span><span class="ev">Mardi Gras Fair Day 2027</span> <span class="badge home">Free</span><br><span class="sub">Community stages, markets, food, performances and the famous pet festivities in Victoria Park</span></td>
-        <td>Victoria Park<br><span class="sub">Camperdown</span></td><td><a class="mini buy" href="https://www.mardigras.org.au/2027-festival/fair-day-2026-stallholder/">Official Info</a><button class="mini" onclick="openCard('syd_mardi_fair')">Details</button><button class="mini" onclick="addCal('syd_mardi_fair')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyfestival" data-ends="2027-03-30T23:59:00+11:00" data-card="syd_easter_show" data-syd-cat="festival family">
-        <td class="d">19–30 Mar<small>12 days</small></td><td><span class="sporttag c">Festival</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://www.eastershow.com.au/images/brand/sres-logo-color.svg" alt="Sydney Royal Easter Show logo" onerror="imgFail(this,'ES')"></span><span class="ev">Sydney Royal Easter Show 2027</span> <span class="badge aus">Dates Set</span><br><span class="sub">Animals, carnival rides, food, showbags, demonstrations and nightly entertainment</span></td>
-        <td>Sydney Showground<br><span class="sub">Olympic Park</span></td><td><a class="mini buy" href="https://www.eastershow.com.au/">Official Info</a><button class="mini" onclick="openCard('syd_easter_show')">Details</button><button class="mini" onclick="addCal('syd_easter_show')">+ Cal</button></td>
-      </tr>
-      <tr data-sport="sydneyfestival" data-ends="2027-06-19T23:00:00+10:00" data-card="syd_vivid" data-syd-cat="festival free family food">
-        <td class="d">28 May–19 Jun<small>23 nights</small></td><td><span class="sporttag c">Festival</span></td>
-        <td><span class="thumbs media-art"><img class="poster" loading="lazy" src="https://www.vividsydney.com/themes/custom/vivid_frontend/img/vivid-sydney-social.png" alt="Vivid Sydney official artwork" onerror="imgFail(this,'VS')"></span><span class="ev">Vivid Sydney 2027</span> <span class="badge home">Light Walk Free</span><br><span class="sub">Light, Music, Minds and Food return across the harbour foreshore and city</span></td>
-        <td>CBD &amp; harbour<br><span class="sub">Multiple precincts</span></td><td><a class="mini buy" href="https://www.vividsydney.com/info/about-vivid-sydney">Official Info</a><button class="mini" onclick="openCard('syd_vivid')">Details</button><button class="mini" onclick="addCal('syd_vivid')">+ Cal</button></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <footer>Curated from official organiser pages, City of Sydney What's On and Destination NSW, then linked back to the organiser for final ticket and schedule checks. Dates and prices can change; confirm before travelling. Major annual events are added as soon as official dates are published.</footer>
 </div><!-- /pane-sydney -->
 
 <!-- ================= TAB 3 · FIGHTS ================= -->
@@ -4188,123 +4174,6 @@ const SERIES_CARDS = {
   }
 };
 
-const SYDNEY_CARDS = {
-  syd_little_food: {
-    emoji:"🍽️", kind:"event", title:"The Little Food Market", when:"Fri 21–Sun 23 Aug · Carriageworks, Eveleigh",
-    link:"https://thelittlefoodmarket.com/sydney/tickets", linkLabel:"Official Tickets ↗",
-    cal:{s:"2026-08-21T02:00:00Z",e:"2026-08-23T07:00:00Z",loc:"Carriageworks, 245 Wilson Street, Eveleigh NSW"},
-    secs:[
-      {h:"The weekend",b:[["Friday 21 August","12pm–8pm",1],["Saturday 22 August","10am–7pm"],["Sunday 23 August","10am–5pm"]]},
-      {h:"Why it is on the radar",b:[["More than 180 producers","Artisan food, boutique wine, small-batch spirits and pantry discoveries",1],["More than shopping","Live cooking, tastings, conversations and full dishes from Sydney kitchens"],["Tickets","Entry from $15; under-18s must attend with a responsible adult"]]}
-    ],
-    note:"Dates, opening hours and entry prices checked against the official Carriageworks and Little Food Market pages on 16 August 2026."
-  },
-  syd_pet_festivals: {
-    emoji:"🐾", kind:"event", title:"Sydney Dog & Cat Lovers Festivals", when:"Sat 22–Sun 23 Aug · 9:30am–5pm · Sydney Showground",
-    link:"https://dogloversfestival.com.au/sydney", linkLabel:"Official Festival Site ↗",
-    cal:{s:"2026-08-21T23:30:00Z",e:"2026-08-23T07:00:00Z",loc:"Sydney Showground, 1 Showground Road, Sydney Olympic Park NSW"},
-    secs:[
-      {h:"The weekend",b:[["Saturday and Sunday","9:30am–5pm daily",1],["One ticket, two festivals","Dog Lovers tickets include Cat Lovers Festival entry and vice versa"],["Price","Adult $44 · youth $22 · concession $37.10 · children 12 and under free"]]},
-      {h:"What is there",b:[["Meet the animals","Breed showcases, adoption zones and Pat-A-Pooch / Pat-A-Cat sessions"],["Live program","Dog sports, demonstrations, expert talks and a championship cat show"],["Important","Dogs cannot be brought into the festival unless specifically authorised"]]}
-    ],
-    note:"Official event information checked 16 August 2026. Festival entry conditions apply."
-  },
-  syd_taste_house: {
-    emoji:"🥂", kind:"event", title:"Taste of the House", when:"Sun 23 Aug · 11:30am–3:30pm · Sydney Opera House",
-    link:"https://www.sydneyoperahouse.com/tours/taste-of-the-house", linkLabel:"Official Experience Page ↗",
-    cal:{s:"2026-08-23T01:30:00Z",e:"2026-08-23T05:30:00Z",loc:"Stage Door, Sydney Opera House, Bennelong Point NSW"},
-    secs:[
-      {h:"The experience",b:[["Four-hour guided food journey","Opera Bar, Midden, backstage and Bennelong",1],["Highlights","Hot-sauce experience, harbour dining, backstage access and signature dessert"],["Price and age","$395 · adults 18+ only · advance booking required"]]},
-      {h:"Getting there",b:[["Meeting point","Stage Door beneath the Monumental Steps"],["Public transport","Train, light rail or ferry to Circular Quay, then a short walk"],["Accessibility","The official page says the tour is wheelchair accessible"]]}
-    ]
-  },
-  syd_marathon: {
-    emoji:"🏃", kind:"event", title:"TCS Sydney Marathon", when:"Sun 30 Aug · start time TBC · North Sydney to the Opera House",
-    link:"https://www.tcssydneymarathon.com/marathon", linkLabel:"Official Marathon Guide ↗",
-    secs:[
-      {h:"The major event",b:[["Sunday 30 August 2026","The newest Abbott World Marathon Major",1],["Course","42.195km from Miller Street, North Sydney to the Sydney Opera House Forecourt"],["Spectating","Use the official spectator and transport information before choosing a viewing point"]]},
-      {h:"Timing",b:[["Start time","Still officially TBC as checked 16 August"],["Calendar","Not offered until the organiser publishes a confirmed start time"],["Travel","Expect road closures and altered public transport around the course"]]}
-    ],
-    note:"The date and route are confirmed; the official page still lists the start time as TBC, so the radar does not guess it."
-  },
-  syd_fringe: {
-    emoji:"🎭", kind:"event", title:"Sydney Fringe Festival 2026", when:"Wed 2 Sep–Sun 11 Oct · venues across Sydney",
-    link:"https://sydneyfringe.com/", linkLabel:"Browse The Official Program ↗",
-    cal:{s:"2026-09-01T14:00:00Z",e:"2026-10-11T12:59:00Z",loc:"Multiple Sydney venues"},
-    secs:[
-      {h:"The festival",b:[["2 September–11 October","Six weeks of independent performance across the city",1],["Program","Theatre, comedy, cabaret, circus, music, drag, family work and immersive shows"],["How to choose","Use the official daily diary, neighbourhood map and accessibility information"]]},
-      {h:"Radar tip",b:[["Do not wait on a small room","Many Fringe venues have limited capacity"],["Build a night","Use the neighbourhood guide to group nearby shows"],["Program status","The 2026 program is live and tickets are on sale"]]}
-    ]
-  },
-  syd_contemporary: {
-    emoji:"🖼️", kind:"event", title:"Sydney Contemporary 2026", when:"Thu 3–Sun 6 Sep · Carriageworks",
-    link:"https://sydneycontemporary.com.au/visit/", linkLabel:"Official Visit & Tickets ↗",
-    cal:{s:"2026-09-03T01:00:00Z",e:"2026-09-06T07:00:00Z",loc:"Carriageworks, 245 Wilson Street, Eveleigh NSW"},
-    secs:[
-      {h:"The fair",b:[["10th edition","More than 100 galleries and 500 artists",1],["Beyond the booths","Large installations, live performance, talks, workshops and guided tours"],["Tickets","Published from $30; advance offers vary by release"]]},
-      {h:"Opening hours",b:[["Thursday 3 September","11am–9pm, including Art Night"],["Friday 4 September","11am–8pm"],["Saturday 5 September","11am–6pm"],["Sunday 6 September","11am–5pm"]]}
-    ]
-  },
-  syd_wtac: {
-    emoji:"🏁", kind:"event", title:"World Time Attack Challenge 2026", when:"Fri 4–Sat 5 Sep · Sydney Motorsport Park",
-    link:"https://www.worldtimeattack.com/", linkLabel:"Official Event & Tickets ↗",
-    cal:{s:"2026-09-03T22:00:00Z",e:"2026-09-05T11:00:00Z",loc:"Sydney Motorsport Park, Ferrers Road, Eastern Creek NSW",approx:true},
-    secs:[
-      {h:"The event",b:[["4–5 September","Two days of high-speed motorsport and festival entertainment",1],["On track","Time attack, International Drifting Cup, Flying 500 and demonstrations"],["Off track","Show-and-shine, Trader Alley, international guests and Mayhem After Dark"]]},
-      {h:"Before you go",b:[["Venue","Sydney Motorsport Park, Eastern Creek"],["Tickets","On sale through the official WTAC site"],["Session detail","Use the published event schedule before travelling; the calendar hold covers the advertised event window"]]}
-    ],
-    note:"The event dates are confirmed. Individual session and finish times can move; the calendar end is a clearly marked placeholder."
-  },
-  syd_sculpture: {
-    emoji:"🌊", kind:"event", title:"Sculpture by the Sea, Bondi", when:"Fri 16 Oct–Mon 2 Nov · Bondi to Tamarama coastal walk",
-    link:"https://sculpturebythesea.com/", linkLabel:"Official Exhibition Site ↗",
-    cal:{s:"2026-10-15T13:00:00Z",e:"2026-11-02T07:00:00Z",loc:"Bondi to Tamarama coastal walk, Sydney NSW",approx:true},
-    secs:[
-      {h:"The exhibition",b:[["16 October–2 November","The coastal walk becomes a two-kilometre outdoor sculpture park",1],["Cost","Free to visit"],["Scale","Around 100 works by Australian and international artists"]]},
-      {h:"Plan the visit",b:[["Best approach","Allow extra time and expect crowds on fine weekends"],["Accessibility","Check the official access map because parts of the coastal walk include stairs and steep sections"],["Weather","Outdoor dates can be affected by severe weather; check before travelling"]]}
-    ],
-    note:"The organiser asks visitors to confirm details before making travel plans. Calendar hours are a daytime planning hold, not fixed opening gates."
-  },
-  syd_good_food_xmas: {
-    emoji:"🍷", kind:"event", title:"Good Food & Wine Show: Sydney Christmas Edition", when:"Fri 20–Sun 22 Nov · ICC Sydney",
-    link:"https://goodfoodshow.com.au/sydney-christmas-edition/", linkLabel:"Official Show Page ↗",
-    cal:{s:"2026-11-20T05:00:00Z",e:"2026-11-22T06:00:00Z",loc:"ICC Sydney, Darling Harbour NSW"},
-    secs:[
-      {h:"The new edition",b:[["20–22 November","A Sydney Christmas edition of the Good Food & Wine Show",1],["What is inside","More than 200 food, wine and gift producers"],["Special feature","The first live Great Australian Bake Off experience"]]},
-      {h:"Opening hours",b:[["Friday","4pm–9pm"],["Saturday and Sunday","10am–5pm"],["Tickets","The organiser is taking registrations for the on-sale announcement"]]}
-    ],
-    note:"This is the confirmed Christmas Edition at ICC Sydney; it is separate from the regular June Sydney show."
-  },
-  syd_mardi_fair: {
-    emoji:"🌈", kind:"event", title:"Mardi Gras Fair Day 2027", when:"Sun 14 Feb · 10am–9pm · Victoria Park",
-    link:"https://www.mardigras.org.au/2027-festival/signature-events/", linkLabel:"Official 2027 Festival Page ↗",
-    cal:{s:"2027-02-13T23:00:00Z",e:"2027-02-14T10:00:00Z",loc:"Victoria Park, Camperdown NSW"},
-    secs:[
-      {h:"Fair Day",b:[["Sunday 14 February 2027","Sydney's major LGBTQIA+ community day in Victoria Park",1],["Program","Market stalls, food, live performance, community organisations and pet festivities"],["Cost","Free public event"]]},
-      {h:"Also announced",b:[["Mardi Gras Parade","Saturday 6 March 2027"],["Full festival","The complete 2027 program is due later in 2026"],["Radar status","Fair Day and Parade dates are confirmed by Mardi Gras"]]}
-    ]
-  },
-  syd_easter_show: {
-    emoji:"🎡", kind:"event", title:"Sydney Royal Easter Show 2027", when:"Fri 19–Tue 30 Mar · Sydney Showground",
-    link:"https://www.eastershow.com.au/", linkLabel:"Official Easter Show Site ↗",
-    cal:{s:"2027-03-18T13:00:00Z",e:"2027-03-30T12:59:00Z",loc:"Sydney Showground, Sydney Olympic Park NSW",approx:true},
-    secs:[
-      {h:"Save the dates",b:[["19–30 March 2027","Twelve days at Sydney Olympic Park",1],["Good Friday","26 March 2027"],["Program","Animals, agriculture, food, rides, showbags, competitions and nightly entertainment"]]},
-      {h:"Booking watch",b:[["Tickets","Full public ticket information will be added when released"],["Transport","Major-event public transport arrangements normally publish closer to opening"],["Calendar","A date hold only until daily opening hours are confirmed"]]}
-    ]
-  },
-  syd_vivid: {
-    emoji:"✨", kind:"event", title:"Vivid Sydney 2027", when:"Fri 28 May–Sat 19 Jun · Sydney CBD and harbour precincts",
-    link:"https://www.vividsydney.com/info/about-vivid-sydney", linkLabel:"Official Vivid Sydney Page ↗",
-    cal:{s:"2027-05-28T08:00:00Z",e:"2027-06-19T13:00:00Z",loc:"Sydney CBD and harbour precincts",approx:true},
-    secs:[
-      {h:"Official dates",b:[["28 May–19 June 2027","Twenty-three nights of Light, Music, Minds and Food",1],["Free anchor","The Vivid Light Walk and a selection of public music events are free"],["Program","Individual installations, concerts, talks and dining events will be added as announced"]]},
-      {h:"Plan ahead",b:[["Precincts","The final footprint and transport advice publish with the program"],["Busy nights","Friday and Saturday evenings are normally the heaviest; book ticketed experiences early"],["Calendar","A festival-wide evening hold; individual event times will supersede it"]]}
-    ],
-    note:"Dates are confirmed by Destination NSW. The 2027 program is still being assembled, so this card will gain individual highlights later."
-  }
-};
-
 const BKFC_CARDS = {
 /*BUILD:BKFC-CARDS*/
   bkfcaus1003: {
@@ -4403,12 +4272,12 @@ const IBC_CARDS = {
 };
 /*/BUILD:IBC-CARDS*/
 
-const CARDS = Object.assign({}, FIGHT_CARDS, BOXING_CARDS, BKFC_CARDS, IBC_CARDS, MANUAL_CARDS, NRL_CARDS, RAI_CARDS, UTD_CARDS, F1_CARDS, MGP_CARDS, PGA_CARDS, TENNIS_CARDS, NBA_CARDS, COMEDY_CARDS, MOVIE_CARDS, SERIES_CARDS, SYDNEY_CARDS);
+const CARDS = Object.assign({}, FIGHT_CARDS, BOXING_CARDS, BKFC_CARDS, IBC_CARDS, MANUAL_CARDS, NRL_CARDS, RAI_CARDS, UTD_CARDS, F1_CARDS, MGP_CARDS, PGA_CARDS, TENNIS_CARDS, NBA_CARDS, COMEDY_CARDS, MOVIE_CARDS, SERIES_CARDS);
 
 /* ===== MY RADAR ===== */
 const RADAR_STATE_KEY = 'bawaRadar.personal.v1';
 const RADAR_TAB_LABELS = {
-  fights:'UFC',boxing:'Boxing',bkfc:'Bare Knuckle',ibc:'IBC Brawling',other:'Other Motorsport',comedy:'Comedy',movies:'Movies',series:'Series',food:'Food & Drinks',sydney:"What's On Sydney",
+  fights:'UFC',boxing:'Boxing',bkfc:'Bare Knuckle',ibc:'IBC Brawling',other:'Other Motorsport',comedy:'Comedy',movies:'Movies',series:'Series',food:'Food & Drinks',sydney:"What's On Near Me",
   nrl:'NRL',panthers:'NRL · Panthers',raiders:'NRL · Raiders',united:'Football · Man Utd',f1:'Formula 1',motogp:'MotoGP',pga:'PGA Golf',tennis:'Tennis',nba:'Basketball · NBA',wolves:'Basketball · NBA'
 };
 let radarCatalog = {};
@@ -4738,7 +4607,7 @@ function radarSydneyDayNumber(date){
 }
 function radarPlannerInterval(item){
   const start = radarDate(item,'start');
-  if(!start) return null;
+  if(!start || (item.category==='sydney' && !item.card.cal)) return null;
   const listedEnd = radarDate(item,'end');
   return {start,end:listedEnd && listedEnd > start ? listedEnd : new Date(start.getTime() + 2 * 3600000)};
 }
@@ -4796,7 +4665,7 @@ function renderRadarPlanner(){
     const dated = Object.keys(radarState.saved).map(id => radarCatalog[id]).filter(item => item && radarPlannerInterval(item)).length;
     empty.textContent = dated
       ? 'None of your saved dated items fall inside this view. Try Next 30 Days or All Upcoming.'
-      : 'No dated items saved yet. Save a fight, match, comedy show or Sydney event and it will appear here.';
+      : 'No dated items saved yet. Save a fight, match, comedy show or local event and it will appear here.';
     host.appendChild(empty); return;
   }
   const list = document.createElement('div'); list.className = 'planner-list';
@@ -4972,7 +4841,8 @@ function setFoodLocation(label,lat,lng,saveAsHome,source,placeId){
   if(saveAsHome) foodState.home = {...foodState.location};
   saveFoodState(); syncFoodControls();
   if(foodMap && foodHasCoordinates(foodState.location)) foodMap.setCenter({lat:foodState.location.lat,lng:foodState.location.lng});
-  runFoodSearch();
+  localSync();
+  if(activeRadarTab==='food')runFoodSearch();
 }
 function setFoodLocationFromText(event){
   event.preventDefault(); const input = document.getElementById('foodLocationInput'); const label = input ? input.value.trim() : '';
@@ -5056,10 +4926,10 @@ async function hydrateFoodStartingLocation(){
     const place = new foodPlaceClass({id:stored.placeId});
     await place.fetchFields({fields:['id','displayName','formattedAddress','location']});
     const point = foodLatLng(place);
-    if(point){
+    if(point && foodState.location===stored){
       foodState.location = {label:place.formattedAddress || place.displayName || 'Saved starting area',lat:point.lat,lng:point.lng,source:'google',placeId:place.id};
       if(foodState.home && foodState.home.placeId === place.id) foodState.home = {...foodState.location};
-      syncFoodControls();
+      syncFoodControls();localSync();
     }
   }catch(_e){}
 }
@@ -5346,16 +5216,270 @@ function renderRadarSearch(){
   shown.forEach(item => list.appendChild(createRadarSearchResult(item))); host.appendChild(list);
 }
 
-function filterSydney(category){
-  document.querySelectorAll('[data-sydney-filter]').forEach(button => {
-    const active = button.dataset.sydneyFilter === category;
-    button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
-  });
-  document.querySelectorAll('#sydneyEvents tbody tr[data-syd-cat]').forEach(row => {
-    const tags = row.dataset.sydCat.split(/\s+/);
-    row.classList.toggle('sydney-hidden',category !== 'all' && !tags.includes(category));
+/* What's On shares the Food & Drinks origin. Suburb lookup runs on this device. */
+const localEl = id => document.getElementById(id);
+const localData = JSON.parse(localEl('localEvents').textContent);
+const localCities = {
+  'Sydney CBD':['2000',-33.8688,151.2093],Barangaroo:['2000',-33.8632,151.2019],
+  Parramatta:['2150',-33.8153,151.0035],Brisbane:['4000',-27.4698,153.0251],
+  Melbourne:['3000',-37.8136,144.9631],Perth:['6000',-31.952,115.861],
+  Adelaide:['5000',-34.9285,138.6007],Canberra:['2600',-35.2835,149.1281],
+  Hobart:['7000',-42.8821,147.3251],Darwin:['0800',-12.4611,130.8418],
+  'Gold Coast':['4217',-28.002,153.43]
+};
+let localSuburbs, localRequest = 0;
+let localPeriod = 'all', localType = 'all', localLimit = 12;
+const localNormal = s => s.toLowerCase().replace(/\b(cbd|australia)\b|[,.'’]/g,' ').trim().replace(/\s+/g,' ');
+function localPromise(){
+  if(!localSuburbs) localSuburbs = fetch('suburbs.json').then(r => {
+    if(!r.ok) throw Error();
+    return r.json();
+  }).then(rows => rows.map(([name,state,code,lat,lng]) =>
+    ({name,state,code,lat,lng,label:name+' '+state+' '+code,normal:localNormal(name)})))
+    .catch(()=>{localSuburbs=null;throw Error()});
+  return localSuburbs;
+}
+async function localFind(text){
+  const q = localNormal(text);
+  for(const [label,[code,lat,lng]] of Object.entries(localCities)){
+    if(q===localNormal(label) || (q===code && label!=='Barangaroo')) return {label,lat,lng};
+  }
+  const rows = await localPromise();
+  const matches = rows.filter(p=>q===p.code || q===p.normal || q===p.normal+' '+p.code ||
+    q===p.normal+' '+p.state.toLowerCase() || q===localNormalLabel(p));
+  if(!matches.length) return null;
+  if(/^\d{4}$/.test(q)){
+    const centre = key => matches.reduce((sum,p)=>sum+p[key],0)/matches.length;
+    return {label:q,lat:centre('lat'),lng:centre('lng')};
+  }
+  if(new Set(matches.map(p=>p.state)).size>1) return null;
+  const p = matches[0];
+  return {label:p.name+' '+p.state,lat:p.lat,lng:p.lng};
+}
+function localNormalLabel(p){return p.normal+' '+p.state.toLowerCase()+' '+p.code}
+async function localSuggestions(){
+  const input = localEl('localInput'), q=localNormal(input.value);
+  const list = localEl('localSuggestions');
+  list.replaceChildren();
+  if(q.length < 2) return;
+  let rows;
+  try{rows = await localPromise()}catch(_){return}
+  if(q!==localNormal(input.value)) return;
+  const used = new Set();
+  for(const p of rows){
+    if(!p.code.startsWith(q) && !localNormalLabel(p).startsWith(q)) continue;
+    const key = p.normal+p.state;
+    if(used.has(key)) continue;
+    used.add(key);
+    const option=document.createElement('option'); option.value=p.label;
+    list.append(option);
+    if(used.size===10) break;
+  }
+}
+async function localChoose(text,restore=false){
+  const request=++localRequest;
+  const status=localEl('localMessage');
+  status.textContent='Finding your area…';
+  let p;
+  try{p=await localFind(text)}
+  catch(_){
+    if(request===localRequest) status.textContent='Suburb list unavailable. Try a city shortcut below or use current location.';
+    return;
+  }
+  if(request!==localRequest) return;
+  if(!p){
+    status.textContent='Choose an Australian suburb from the list, or enter a four-digit postcode. The starting area has not changed.';
+    return;
+  }
+  setFoodLocation(p.label,p.lat,p.lng,!restore);
+}
+function localSync(){
+  localRequest++;
+  localEl('localMessage').textContent='';
+  localEl('localInput').value=foodState.location.label;
+  localLimit=12;
+  if(activeRadarTab==='sydney') renderLocal();
+}
+function localInit(){
+  localSync();
+  if(!foodHasCoordinates(foodState.location)){
+    if(foodState.location.source==='google') loadFoodGoogle();
+    else localChoose(foodState.location.label,true);
+  }
+}
+localEl('localInput').addEventListener('input',()=>{localRequest++;localEl('localMessage').textContent='';localSuggestions()});
+localEl('localInput').addEventListener('focus',e=>e.target.select());
+localEl('localArea').addEventListener('submit',e=>{e.preventDefault();localChoose(localEl('localInput').value)});
+localEl('localGps').onclick=()=>{
+  const request=++localRequest, status=localEl('localMessage');
+  const fail=()=>{if(request===localRequest)status.textContent='Location unavailable. Enter a suburb or postcode above.'};
+  if(!navigator.geolocation){fail();return}
+  status.textContent='Waiting for permission to use your location…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    if(request===localRequest)setFoodLocation('Current location',pos.coords.latitude,pos.coords.longitude,false);
+  },fail,{timeout:10000,maximumAge:300000});
+};
+function localNode(tag,cls,value){
+  const el=document.createElement(tag); if(cls)el.className=cls;
+  if(value!==undefined)el.textContent=value;
+  return el;
+}
+for(const city of Object.keys(localCities)){
+  const button=localNode('button','',city);
+  button.onclick=()=>localChoose(city);
+  localEl('localShortcuts').append(button);
+}
+function localFilter(slot,choice){
+  document.querySelectorAll('[data-'+slot+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-'+slot)===choice)));
+}
+function localApply(){localLimit=12;renderLocal()}
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{
+  localPeriod=b.dataset.period;localFilter('period',localPeriod);localApply();
+});
+document.querySelectorAll('[data-sydney-filter]').forEach(b=>b.onclick=()=>{
+  localType=b.dataset.sydneyFilter;localFilter('sydney-filter',localType);localApply();
+});
+localEl('localFree').onclick=e=>{
+  const b=e.currentTarget;
+  b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));localApply();
+};
+localEl('localReset').onclick=()=>{
+  localType=localPeriod='all';localFilter('period','all');localFilter('sydney-filter','all');
+  localEl('localFree').setAttribute('aria-pressed','false');
+  localEl('localRadius').value='40';localEl('localSort').value='picks';localApply();
+};
+localEl('localMore').onclick=()=>{localLimit+=12;renderLocal()};
+localEl('localRadius').onchange=localEl('localSort').onchange=localApply;
+
+// The publisher includes the local UTC offset on each individual session.
+const localDates=new Map();
+function localDay(ms,zone){
+  if(!localDates.has(zone))localDates.set(zone,new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}));
+  return Date.parse(localDates.get(zone).format(ms)+'T00:00:00Z')/86400000;
+}
+function localSession(row,now,period){
+  return row.sessions.find(([a,b])=>{
+    if(Date.parse(b)<=now) return false;
+    if(period==='all') return true;
+    const day=86400000;
+    const zone=localData.zones[row.city];
+    const today=localDay(now,zone);
+    const start=localDay(Date.parse(a),zone);
+    const end=localDay(Date.parse(b)-1,zone);
+    if(period==='today') return start<=today && end>=today;
+    if(period==='soon') return start<today+30;
+    const sunday=today+(7-new Date(today*day).getUTCDay())%7;
+    return start<=sunday && end>=sunday-2;
   });
 }
+function localDate(value,weekday=true){
+  return new Date(value.slice(0,10)+'T12:00Z').toLocaleDateString('en-AU',{
+    weekday:weekday?'short':undefined,day:'numeric',month:'short',timeZone:'UTC'});
+}
+function localClock(s){
+  const h=Number(s.slice(11,13)),m=s.slice(14,16);
+  if(!h && m==='00') return 'midnight';
+  return (h%12||12)+(m==='00'?'':'.'+m)+(h<12?'am':'pm');
+}
+function localWhen(row,[a,b]){
+  return localDate(a)+' · '+(row.untimed?'Check hours':localClock(a)+' – '+localClock(b));
+}
+function registerLocal(row,pair){
+  const [start,end]=pair;
+  const when=localWhen(row,pair)+' · '+row.venue;
+  const next=row.sessions.filter(s=>s[0]>=start);
+  const card={title:row.name,when,kind:'event',emoji:'📍',link:row.url,linkLabel:'Official details & booking ↗',
+    secs:[{h:'Plan your visit',b:[['Where',row.venue],['Entry',row.price,1],['What’s on',row.detail]]},
+          {h:'Upcoming dates · local time',b:next.map(([a,b])=>[localDate(a)+' '+a.slice(0,4),row.untimed?'Check hours with organiser':localClock(a)+' – '+localClock(b)])}],
+    note:'Check availability and any last-minute changes with the organiser.'};
+  if(!row.untimed)card.cal={s:new Date(start).toISOString(),e:new Date(end).toISOString(),loc:row.venue};
+  CARDS[row.id]=card;
+  radarCatalog[row.id]={id:row.id,title:row.name,when,category:'sydney',categoryLabel:RADAR_TAB_LABELS.sydney,
+    tags:row.tags,image:row.image||'',summary:row.detail,statusText:row.price,start,end,card};
+}
+function localIndex(){
+  const now=Date.now();
+  for(const row of localData.events){
+    const pair=localSession(row,now,'all');
+    if(pair)registerLocal(row,pair);
+    else {delete CARDS[row.id];delete radarCatalog[row.id]}
+  }
+}
+function localLink(label,url){
+  const a=localNode('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function localArticle({row,pair,km}){
+  const article=localNode('article','local-event');
+  article.dataset.event=row.id;
+  const photo=localNode('div','local-photo '+row.tags[0]);
+  photo.append(localNode('span','',row.city));
+  if(row.image){
+    const img=localNode('img');img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';
+    img.onerror=()=>img.remove();img.src=row.image;photo.append(img);
+  }
+  const [day,month]=localDate(pair[0],false).split(' ');
+  const time=localNode('time');time.dateTime=pair[0];time.append(localNode('b','',day),month);
+  photo.append(time);
+  const copy=localNode('div','local-copy');
+  const last=row.sessions[row.sessions.length-1][0];
+  const later=last.slice(0,10)!==pair[0].slice(0,10)?' · Dates to '+localDate(last,false):'';
+  copy.append(localNode('div','local-when',localWhen(row,pair)+later),localNode('h3','',row.name),
+    localNode('p','',row.venue+' · '+foodDistanceLabel(km)),localNode('p','local-price',row.price),
+    localNode('p','',row.detail));
+  const actions=localNode('div','local-actions');
+  const more=localNode('button','',row.sessions.length>1?'Dates & info':'Details');
+  more.onclick=()=>{registerLocal(row,pair);openCard(row.id)};
+  const save=localNode('button','radar-save');save.dataset.radarSave=row.id;
+  save.onclick=()=>toggleRadarSaved(row.id);
+  photo.append(save);
+  actions.append(localLink('Info & booking ↗',row.url),localLink('Directions',
+    'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(row.venue+', Australia')),more);
+  copy.append(actions);article.append(photo,copy);return article;
+}
+function renderLocal(){
+  const origin=foodState.location, grid=localEl('localGrid'), now=Date.now();
+  const radius=Number(localEl('localRadius').value), sort=localEl('localSort').value;
+  const free=localEl('localFree').getAttribute('aria-pressed')==='true';
+  const results=[], nearby=new Set();
+  localIndex();
+  for(const row of localData.events){
+    const km=foodDistanceKm({location:row});
+    if(km===null || km>radius || !CARDS[row.id])continue;
+    nearby.add(row.city);
+    if(localType!=='all' && !row.tags.includes(localType) || free && !row.tags.includes('free')) continue;
+    const pair=localSession(row,now,localPeriod);
+    if(!pair)continue;
+    const rank=Number(Boolean(row.feed))*2 + Number(!row.tags.includes('christmas')&&!row.tags.includes('nye'));
+    results.push({row,pair,km,rank,stamp:Math.max(now,Date.parse(pair[0]))});
+  }
+  results.sort((a,b)=>{
+    if(sort==='near')return a.km-b.km || a.stamp-b.stamp;
+    if(sort==='next')return a.stamp-b.stamp || a.km-b.km;
+    return Number(a.stamp>now+7*86400000)-Number(b.stamp>now+7*86400000) ||
+      a.rank-b.rank || Math.floor(a.km/5)-Math.floor(b.km/5) || a.stamp-b.stamp;
+  });
+  grid.replaceChildren();
+  localEl('localSummary').textContent=results.length+' event'+(results.length===1?'':'s')+' within '+radius+' km of '+origin.label;
+  for(const result of results.slice(0,localLimit))grid.append(localArticle(result));
+  localEl('localMore').hidden=results.length<=localLimit;
+  if(!results.length){
+    const msg=!foodHasCoordinates(origin)?'Choose a suburb or city to find events near you.':
+      nearby.size?'No matches for these filters. Try all dates or clear the filters.':
+      'No confirmed events in this area yet. Try a wider distance or explore local listings below.';
+    grid.append(localNode('p','local-empty',msg));
+  }
+  const explore=localEl('localExplore');
+  const area=origin.source==='google'||origin.label==='Current location'?'near me':origin.label;
+  const type=localType==='all'?'events':document.querySelector('[data-sydney-filter="'+localType+'"]').textContent+' events';
+  explore.href='https://www.google.com/search?q='+encodeURIComponent((free?'free ':'')+type+' '+area+' '+(localPeriod==='weekend'?'this weekend':localPeriod==='today'?'today':'upcoming'));
+  explore.textContent='Explore more events '+(area==='near me'?'near me':'around '+area)+' ↗';
+  localEl('localChecked').textContent=[...nearby].filter(city=>localData.checked[city])
+    .map(city=>city+' council listings updated '+localDate(localData.checked[city],false)).join(' · ');
+  updateRadarSaveButtons();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden && activeRadarTab==='sydney')renderLocal();
+});
 
 let curCardId = null;
 function openCard(id){
@@ -5419,7 +5543,7 @@ document.addEventListener('keydown',e=>{
 /* ===== GROUPED NAVIGATION ===== */
 const RANGES = {
   myradar:  "Your manually saved picks · private on this device",
-  sydney:   "What’s on now through Vivid Sydney 2027 · Sydney & surrounds",
+  sydney:   "What’s on near you · Local venue times",
   food:     "Live food & drinks · Google rating 4.1+ · start from any Australian suburb",
   fights:   "UFC · rolling four weeks · Sydney time",
   boxing:   "Heavyweights, major names and exhibitions · up to 12 months ahead",
@@ -5447,7 +5571,7 @@ const NAV_GROUPS = {
   'motorsport': {label:'Motorsport', items:[{id:'f1',label:'Formula 1'},{id:'motogp',label:'MotoGP'},{id:'other',label:'Other & Live Events'}]},
   'golf-tennis': {label:'Golf & Tennis', items:[{id:'pga',label:'PGA Golf'},{id:'tennis',label:'Tennis'}]},
   'watch': {label:'Watch', items:[{id:'movies',label:'Movies'},{id:'series',label:'Series'}]},
-  'whats-on': {label:"What's On", items:[{id:'sydney',label:"What's On Sydney"},{id:'comedy',label:'Comedy'}]},
+  'whats-on': {label:"What's On", items:[{id:'sydney',label:"What's On Near Me"},{id:'comedy',label:'Comedy'}]},
   'food': {label:'Food & Drinks', items:[{id:'food',label:'Food & Drinks'}]}
 };
 const TAB_TO_GROUP = {wolves:'teams',nrl:'teams',panthers:'teams',raiders:'teams',united:'teams',nba:'teams',fights:'combat',boxing:'combat',bkfc:'combat',ibc:'combat',f1:'motorsport',motogp:'motorsport',other:'motorsport',pga:'golf-tennis',tennis:'golf-tennis',movies:'watch',series:'watch',sydney:'whats-on',comedy:'whats-on',food:'food',myradar:'myradar'};
@@ -5622,8 +5746,11 @@ function showTab(id){
   renderSectionSwitcher(group,id);
   closeDrawer();
   closeNav();
-  if(id === 'food') initFoodExplorer();
-  if(id === 'myradar') renderMyRadar();
+  if(id === 'food'){
+    if(foodGoogleStatus==='ready')runFoodSearch(); else initFoodExplorer();
+  }
+  if(id === 'sydney') localInit();
+  if(id === 'myradar'){localIndex();renderMyRadar()}
   if(location.hash.slice(1).split('/')[0] !== id) history.replaceState(null, '', '#' + id);
 }
 
@@ -5893,6 +6020,7 @@ fillCountdowns();
 restoreTabOrder();
 bindTabDrag();
 annotateRadarItems();
+localIndex();
 renderMyRadar();
 /* Deep links.
      #united             opens that tab, exactly as it always has
